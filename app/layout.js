@@ -6,14 +6,18 @@ import "./assessment-ui.css";
 import "./intelligence-ui.css";
 import "./reporting-ui.css";
 import "./student-theme.css";
+import "./mui-site.css";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
+import SiteMuiTheme from "@/components/SiteMuiTheme";
 import { CurriculumProvider } from "@/components/CurriculumProvider";
 import WorkspaceShell from "@/components/WorkspaceShell";
 import { AuthProvider } from "@/components/AuthProvider";
 
 export const metadata = {
-  title: "BoardTrack — Classes 1–10",
-  description: "Study and performance tracker for Classes 1–10",
-  applicationName: "BoardTrack",
+  title: "Junior Genius — Classes 1–10",
+  description: "Learn, practise and grow with Junior Genius for Classes 1–10",
+  applicationName: "Junior Genius",
+  icons: { icon: "/junior-genius.svg" },
 };
 
 export const viewport = {
@@ -27,7 +31,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <AuthProvider><CurriculumProvider><WorkspaceShell>{children}</WorkspaceShell></CurriculumProvider></AuthProvider>
+        <AppRouterCacheProvider options={{ enableCssLayer: true }}><AuthProvider><SiteMuiTheme><CurriculumProvider><WorkspaceShell>{children}</WorkspaceShell></CurriculumProvider></SiteMuiTheme></AuthProvider></AppRouterCacheProvider>
       </body>
     </html>
   );

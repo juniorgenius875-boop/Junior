@@ -1,6 +1,11 @@
 export default function Icon({ name, size = 18, strokeWidth = 1.9, className = "" }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth, strokeLinecap: "round", strokeLinejoin: "round", className, "aria-hidden": true };
   const icons = {
+    junior: <><path d="M3 5.5Q8 3 12 7Q16 3 21 5.5v14Q16 17 12 21Q8 17 3 19.5Z"/><path d="M12 7v14M6.5 9.5l2.8 1M6.5 13l2.8 1M15 10.5l2.5-2.5M15 14l3-3"/></>,
+    calculator: <><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></>,
+    flask: <><path d="M9 3h6M10 3v7l-6 9a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2l-6-9V3M7 15h10"/><circle cx="10" cy="18" r=".5"/><circle cx="14.5" cy="17" r=".5"/></>,
+    globe: <><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></>,
+    sprout: <><path d="M12 21v-9M12 14C4 14 3 8 3 5c6 0 9 3 9 9ZM12 12c0-6 3-9 9-9 0 5-3 9-9 9ZM7 21h10"/></>,
     home: <><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-7h5v7"/></>,
     calendar: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></>,
     book: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v19H6.5A2.5 2.5 0 0 1 4 18.5v-14A2.5 2.5 0 0 1 6.5 2Z"/></>,
@@ -15,6 +20,8 @@ export default function Icon({ name, size = 18, strokeWidth = 1.9, className = "
     target: <><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></>,
     trophy: <><path d="M8 3h8v5a4 4 0 0 1-8 0V3Z"/><path d="M8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/></>,
     clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+    up: <path d="M12 19V5M6 11l6-6 6 6"/>,
+    down: <path d="M12 5v14M6 13l6 6 6-6"/>,
     arrow: <><path d="M5 12h14M14 7l5 5-5 5"/></>,
     logout: <><path d="M10 17l5-5-5-5M15 12H3"/><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></>,
     menu: <><path d="M4 6h16M4 12h16M4 18h16"/></>,

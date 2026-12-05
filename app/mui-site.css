@@ -1,0 +1,43 @@
+/* MUI migration: existing route-specific layout and native form contracts are
+   retained. Emotion is emitted into the mui cascade layer so legacy component
+   classes remain authoritative until a page's layout is intentionally retired. */
+.mui-bridge-card {min-width:0;overflow:visible;}
+.mui-shell-surface.crm-sidebar,.mui-shell-surface.crm-drawer-inner{background:var(--crm-sidebar);}
+.mui-shell-surface.crm-topbar{background:var(--crm-topbar);}
+.mui-bridge-action,.mui-native-action{min-width:0;max-width:100%;text-transform:none;letter-spacing:normal;}
+.mui-bridge-action:focus-visible,.mui-native-action:focus-visible,.mui-bridge-card[href]:focus-visible,.mui-native-action.Mui-focusVisible,.mui-bridge-action.Mui-focusVisible{outline:2px solid var(--crm-primary-dark);outline-offset:2px;}
+.crm-nav-link.mui-native-action{justify-content:flex-start;width:100%;}
+.collapsed .crm-nav-link.mui-native-action{justify-content:center;}
+.crm-account-menu .mui-native-action{justify-content:flex-start;}
+.mui-native-action.crm-nav-group-toggle{justify-content:space-between;}
+.mui-bridge-chip.pill{padding:0 8px;max-width:100%;height:auto;min-height:25px;white-space:normal;}
+.mui-bridge-chip .MuiChip-label{padding:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35;}
+.learning-progress .mui-learning-progress{display:block;width:100%;height:7px;border-radius:8px;background:var(--crm-border-soft);overflow:hidden;}
+.learning-progress .mui-learning-progress .MuiLinearProgress-bar{background:var(--crm-primary-dark);border-radius:inherit;}
+[data-learning-theme] .learning-progress .mui-learning-progress{height:10px;}
+[data-learning-theme] .learning-subject .mui-learning-progress{background:rgba(255,255,255,.8);}
+[data-learning-theme] .learning-subject .MuiLinearProgress-bar{background:var(--subject-accent);}
+[data-learning-theme="secondary"] .learning-subject .mui-learning-progress,[data-learning-theme="legacy"] .learning-subject .mui-learning-progress{background:var(--subject-bg);}
+/* Outlined MUI TextField is an actual composite control. Neutralize generic
+   input rules only for its internal input, never for the native controls. */
+.MuiFormControl-root{min-width:0;}
+.MuiInputBase-root .MuiInputBase-input{border:0;background:transparent;box-shadow:none;outline:none;min-height:0;width:100%;max-width:none;box-sizing:content-box;color:inherit;border-radius:0;padding:12px;font:inherit;}
+.MuiInputBase-root .MuiInputBase-input:focus,.MuiInputBase-root .MuiInputBase-input:disabled,.MuiInputBase-root .MuiInputBase-input:read-only,.MuiInputBase-root .MuiInputBase-input:placeholder-shown{background:transparent;box-shadow:none;outline:none;}
+.MuiInputBase-root.MuiInputBase-sizeSmall .MuiInputBase-input{padding:9px 12px;}
+.MuiInputBase-root .MuiSelect-select{padding-right:32px;min-width:0;}
+.MuiInputBase-root.MuiInputBase-adornedStart .MuiInputBase-input{padding-left:0;}
+.MuiInputBase-root.MuiInputBase-adornedEnd .MuiInputBase-input{padding-right:0;}
+.MuiFormControl-root .MuiInputLabel-root{display:block;gap:0;line-height:1.35;font-weight:400;}
+[data-learning-theme] .MuiFormControl-root .MuiInputLabel-root{font-size:15px;}
+[data-learning-theme] .MuiInputBase-root .MuiInputBase-input{padding:12px;min-height:0;font-size:16px;border:0;}
+[data-learning-theme] .MuiInputBase-root.MuiInputBase-adornedEnd .MuiInputBase-input{padding-right:0;}
+/* More even spacing across the remaining management pages. Preserve grids and
+   data-table scroll wrappers, not arbitrary fixed-width cards. */
+.crm-workspace:not([data-learning-theme]) .crm-route-body>.mui-bridge-card{margin-block-end:12px;}
+.crm-workspace:not([data-learning-theme]) :is(.curriculum-panel,.panel-card,.planner-task-card,.stat-card){padding:16px;}
+.crm-workspace:not([data-learning-theme]) :is(.curriculum-layout,.planner-main-grid,.admin-visual-grid,.report-grid,.stats-grid){gap:12px;}
+.crm-route-body :is(.curriculum-table-wrap,.report-table-scroll,.table-scroll,.MuiTableContainer-root){max-width:100%;overflow-x:auto;}
+.crm-route-body .MuiTable-root{min-width:0;}
+.crm-route-body .mui-bridge-card[hidden]{display:none;}
+@media(max-width:599px){.crm-workspace:not([data-learning-theme]) :is(.curriculum-panel,.panel-card,.planner-task-card,.stat-card){padding:12px;}.mui-bridge-chip.pill{max-width:100%;}.crm-route-body .MuiTableCell-root{overflow-wrap:normal;}}
+@media(prefers-reduced-motion:reduce){.MuiSkeleton-root,.MuiLinearProgress-bar{animation:none!important;transition:none!important;}}

@@ -66,3 +66,16 @@
 .page[data-learning-theme] .footer,.page[data-learning-theme] .link {font-size:14px}
 @media(max-width:760px){.page[data-learning-theme]{padding:14px 10px}.page[data-learning-theme] .layout{max-width:460px}.page[data-learning-theme] .card{padding:22px}.page[data-learning-theme] .heading h2{font-size:26px}}
 @media(max-width:360px){.page[data-learning-theme] .card{padding:16px}}
+/* Composite MUI authentication fields retain the softer entry layout. */
+.page[data-learning-theme] .form :global(.MuiFormControl-root) {min-width:0;}
+.page[data-learning-theme] .form :global(.MuiInputBase-root) {min-height:48px;}
+.page[data-learning-theme] .form :global(.MuiInputBase-input) {min-height:0;padding:12px;border:0;box-shadow:none;}
+.page[data-learning-theme] .form :global(.MuiInputBase-adornedEnd) :global(.MuiInputBase-input) {padding-right:0;}
+.page[data-learning-theme] .form :global(.MuiInputLabel-root) {display:block;line-height:1.35;font-size:15px;}
+
+/* The public landing page remains accessible from either authentication mode. */
+.page[data-learning-theme]{position:relative;padding-top:84px;}
+.backHome{position:absolute;top:22px;left:clamp(16px,5vw,56px);display:inline-flex;align-items:center;gap:8px;color:#563a99;font-size:15px;font-weight:700;min-height:44px;padding:8px 12px;border-radius:10px;}
+.backHome:hover{background:#eee7ff;}
+.backHome:focus-visible{outline:2px solid #6545ab;outline-offset:2px;}
+@media(max-width:760px){.page[data-learning-theme]{padding-top:76px;}.backHome{top:14px;left:10px;}}

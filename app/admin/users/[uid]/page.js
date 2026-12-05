@@ -1,4 +1,7 @@
 "use client";
+
+import { MuiAction, MuiActionLink, MuiStatus, MuiSurface } from '@/components/MuiUI';
+import Icon from "@/components/Icons";
 import AcademicReport from "@/components/AcademicReport";
 import {istDate} from '@/lib/schedule.mjs';
 
@@ -83,9 +86,9 @@ function UserProgressContent() {
       admin
       title={student?.name || "Student progress"}
       subtitle={student?.email || ""}
-      actions={<div className="live-actions"><Link href={`/admin/planner?student=${uid}`} className="primary-btn compact">Assign work</Link><button className="secondary-btn compact desktop-action" onClick={() => setShowMockTestForm((value) => !value)}>{showMockTestForm ? "Close test form" : "Add mock test"}</button><Link href="/admin" className="secondary-btn compact">All students</Link></div>}
+      actions={<div className="live-actions"><MuiActionLink href={`/admin/planner?student=${uid}`} className="primary-btn compact">Assign work</MuiActionLink><MuiAction className="secondary-btn compact desktop-action" onClick={() => setShowMockTestForm((value) => !value)}>{showMockTestForm ? "Close test form" : "Add mock test"}</MuiAction><MuiActionLink href="/admin" className="secondary-btn compact">All students</MuiActionLink></div>}
     >
-      <div className="report-detail-nav"><button className={!reportOpen?"primary-btn compact":"secondary-btn compact"} onClick={()=>setReportOpen(false)}>Progress overview</button><button className={reportOpen?"primary-btn compact":"secondary-btn compact"} onClick={()=>setReportOpen(true)}>Academic report</button></div>
+      <div className="report-detail-nav"><MuiAction className={!reportOpen?"primary-btn compact":"secondary-btn compact"} onClick={()=>setReportOpen(false)}>Progress overview</MuiAction><MuiAction className={reportOpen?"primary-btn compact":"secondary-btn compact"} onClick={()=>setReportOpen(true)}>Academic report</MuiAction></div>
       {reportOpen?<AcademicReport key={uid} studentId={uid}/>:<>
       <section className="stats-grid four compact-stats">
         <StatCard label="Today completed" value={`${todayCounts.completed}/${todayCounts.total}`} tone="success" />
@@ -94,10 +97,10 @@ function UserProgressContent() {
         <StatCard label="Third Cut" value={pct(metrics.thirdCutPercent)} />
       </section>
 
-      <button className="secondary-btn mobile-add" onClick={() => setShowMockTestForm((value) => !value)}>{showMockTestForm ? "Close test form" : "Add mock test"}</button>
+      <MuiAction className="secondary-btn mobile-add" onClick={() => setShowMockTestForm((value) => !value)}>{showMockTestForm ? "Close test form" : "Add mock test"}</MuiAction>
 
       {showMockTestForm && (
-        <section className="panel-card form-panel">
+        <MuiSurface component="section" className="panel-card form-panel">
           <MockTestForm
             grade={student?.profile?.grade}
             uid={uid}
@@ -109,24 +112,24 @@ function UserProgressContent() {
             }}
             onDone={() => setShowMockTestForm(false)}
           />
-        </section>
+        </MuiSurface>
       )}
 
       <div className="admin-visual-grid">
-        <section className="panel-card"><TaskStatusGraphic activities={todayActivities} title="Today" /></section>
-        <section className="panel-card"><WeeklyTaskChart activities={activities} title="Weekly execution" /></section>
-        <section className="panel-card"><StageProgressGraphic first={metrics.firstCutPercent} second={metrics.secondCutPercent} third={metrics.thirdCutPercent} /></section>
-        <section className="panel-card"><TestTrendGraphic tests={tests} /></section>
+        <MuiSurface component="section" className="panel-card"><TaskStatusGraphic activities={todayActivities} title="Today" /></MuiSurface>
+        <MuiSurface component="section" className="panel-card"><WeeklyTaskChart activities={activities} title="Weekly execution" /></MuiSurface>
+        <MuiSurface component="section" className="panel-card"><StageProgressGraphic first={metrics.firstCutPercent} second={metrics.secondCutPercent} third={metrics.thirdCutPercent} /></MuiSurface>
+        <MuiSurface component="section" className="panel-card"><TestTrendGraphic tests={tests} /></MuiSurface>
       </div>
 
       <div className="admin-visual-grid wide-left">
-        <section className="panel-card"><SubjectProgressGraphic rows={metrics.subjectRows} /></section>
-        <section className="panel-card"><ConsistencyGraphic activities={activities} /></section>
+        <MuiSurface component="section" className="panel-card"><SubjectProgressGraphic rows={metrics.subjectRows} /></MuiSurface>
+        <MuiSurface component="section" className="panel-card"><ConsistencyGraphic activities={activities} /></MuiSurface>
       </div>
 
       <div className="dashboard-grid admin-monitor-grid">
-        <section className="panel-card">
-          <div className="section-heading"><h2>Today&apos;s work</h2><span className="pill blue">{todayActivities.length} tasks</span></div>
+        <MuiSurface component="section" className="panel-card">
+          <div className="section-heading"><h2>Today&apos;s work</h2><MuiStatus className="pill blue">{todayActivities.length} tasks</MuiStatus></div>
           {todayActivities.length ? (
             <div className="admin-activity-list">
               {todayActivities.map((item) => (
@@ -137,29 +140,29 @@ function UserProgressContent() {
                     <small>{item.subject || "General"}{item.chapterTitle || item.linkedChapterTitle ? ` · ${item.chapterTitle || item.linkedChapterTitle}` : ""}</small>
                     {item.assignedByAdmin && <small>Assigned by {item.assignedByName || "Admin"}{item.priority ? ` · ${String(item.priority).toLowerCase()} priority` : ""}</small>}
                   </div>
-                  <span className={`pill ${taskStatusTone(item)}`}>{taskStatusLabel(item)}</span>
+                  <MuiStatus className={`pill ${taskStatusTone(item)}`}>{taskStatusLabel(item)}</MuiStatus>
                 </div>
               ))}
             </div>
           ) : <div className="empty-state compact-empty"><strong>No work planned today</strong></div>}
-        </section>
+        </MuiSurface>
 
-        <section className="panel-card">
+        <MuiSurface component="section" className="panel-card">
           <div className="section-heading"><h2>Needs attention</h2></div>
           {recentMissed.length ? (
             <div className="attention-list">
               {recentMissed.map((item) => (
                 <div className="attention-row" key={item.id}>
                   <div><strong>{item.title}</strong><small>{item.subject || "General"} · {item.scheduledDate}</small></div>
-                  <span className="pill danger">Missed</span>
+                  <MuiStatus className="pill danger">Missed</MuiStatus>
                 </div>
               ))}
             </div>
           ) : <div className="empty-state compact-empty"><strong>No missed work</strong></div>}
-        </section>
+        </MuiSurface>
       </div>
 
-      <section className="panel-card">
+      <MuiSurface component="section" className="panel-card">
         <div className="section-heading"><h2>Chapter tracking</h2></div>
         <div className="admin-chapter-table admin-chapter-table-clean">
           {subjects.flatMap((subject) => subject.chapters.map((chapter) => {
@@ -168,16 +171,16 @@ function UserProgressContent() {
             return (
               <div className="admin-chapter-row admin-chapter-row-cuts" key={chapter.id}>
                 <div><small>{subject.name}</small><strong>{chapter.title}</strong></div>
-                <span>{row.firstCutActual ? "First ✓" : "First —"}</span>
-                <span>{row.rev2Actual ? "Second ✓" : "Second —"}</span>
-                <span>{row.rev3Actual ? "Third ✓" : "Third —"}</span>
+                <span style={{display:"inline-flex",alignItems:"center",gap:4}}>First {row.firstCutActual ? <span aria-label="Completed" role="img"><Icon name="check" size={15}/></span> : <span aria-label="Not completed">—</span>}</span>
+                <span style={{display:"inline-flex",alignItems:"center",gap:4}}>Second {row.rev2Actual ? <span aria-label="Completed" role="img"><Icon name="check" size={15}/></span> : <span aria-label="Not completed">—</span>}</span>
+                <span style={{display:"inline-flex",alignItems:"center",gap:4}}>Third {row.rev3Actual ? <span aria-label="Completed" role="img"><Icon name="check" size={15}/></span> : <span aria-label="Not completed">—</span>}</span>
                 <span>{m.latest === null ? "No test" : `${Math.round(m.latest)}%`}</span>
-                <span className={`pill ${statusTone(m.readiness)}`}>{m.readiness}</span>
+                <MuiStatus className={`pill ${statusTone(m.readiness)}`}>{m.readiness}</MuiStatus>
               </div>
             );
           }))}
         </div>
-      </section>
+      </MuiSurface>
       </>}
     </AppShell>
   );

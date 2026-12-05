@@ -1,12 +1,12 @@
 export default function manifest() {
   return {
-    name: "BoardTrack — Classes 1–10",
-    short_name: "BoardTrack",
-    description: "Study and board performance tracker",
-    start_url: "/dashboard",
+    name: "Junior Genius — Classes 1–10",
+    short_name: "Junior Genius",
+    description: "Learning workspace for Classes 1–10",
+    start_url: "/",
     display: "standalone",
-    background_color: "#f7f8fb",
-    theme_color: "#4088ff",
-    icons: [],
+    background_color: "#fffaf5",
+    theme_color: "#6545ab",
+    icons: [{ src: "/junior-genius.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
   };
 }

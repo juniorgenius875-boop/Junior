@@ -1,5 +1,7 @@
 "use client";
 
+
+import { MuiAction, MuiActionLink, MuiShellSurface } from '@/components/MuiUI';
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -40,13 +42,13 @@ function Navigation({ nav, path, collapsed, groups, toggleGroup, onNavigate }) {
     const items = nav.filter(item => item.group === group);
     const expanded = collapsed || !groups[group] || items.some(item => active(path, item.href));
     return <section className="crm-nav-group" key={group}>
-      {!collapsed && <button type="button" className="crm-nav-group-toggle" aria-expanded={expanded} onClick={() => toggleGroup(group)}>{group}<span aria-hidden="true">{expanded ? "−" : "+"}</span></button>}
-      {expanded && items.map(item => <Link key={item.href} href={item.href} title={collapsed ? item.label : undefined} aria-label={item.label} aria-current={active(path,item.href) ? "page" : undefined} className={`crm-nav-link${active(path,item.href) ? " selected" : ""}`} onClick={onNavigate}><Icon name={item.icon} size={17}/>{!collapsed && <span>{item.label}</span>}</Link>)}
+      {!collapsed && <MuiAction type="button" className="crm-nav-group-toggle" aria-expanded={expanded} onClick={() => toggleGroup(group)}>{group}<span aria-hidden="true">{expanded ? "−" : "+"}</span></MuiAction>}
+      {expanded && items.map(item => <MuiActionLink key={item.href} href={item.href} title={collapsed ? item.label : undefined} aria-label={item.label} aria-current={active(path,item.href) ? "page" : undefined} className={`crm-nav-link${active(path,item.href) ? " selected" : ""}`} onClick={onNavigate}><Icon name={item.icon} size={17}/>{!collapsed && <span>{item.label}</span>}</MuiActionLink>)}
     </section>;
   })}</nav>;
 }
 function Brand({ admin, collapsed, onClick }) {
-  return <Link href={admin ? "/admin" : "/dashboard"} className="crm-brand" aria-label="BoardTrack home" onClick={onClick}><span className="crm-brand-mark"><Icon name="bolt" size={19}/></span>{!collapsed && <span><strong>BoardTrack</strong><small>{admin ? "Administration" : "Junior learning"}</small></span>}</Link>;
+  return <Link href={admin ? "/admin" : "/dashboard"} className="crm-brand" aria-label="Junior Genius workspace" onClick={onClick}><span className="crm-brand-mark"><Icon name="junior" size={19}/></span>{!collapsed && <span><strong>Junior Genius</strong><small>{admin ? "Administration" : "Junior learning"}</small></span>}</Link>;
 }
 export default function WorkspaceShell({ children }) {
   const path = usePathname();
@@ -80,13 +82,13 @@ export default function WorkspaceShell({ children }) {
   const navigation = { nav, path, groups, toggleGroup };
   return <div className={`crm-workspace${collapsed ? " collapsed" : ""}`} data-learning-theme={admin ? undefined : mode}>
     <a href="#workspace-content" className="crm-skip-link" onClick={e=>{e.preventDefault();scroll.current?.focus();}}>Skip to content</a>
-    <aside className="crm-sidebar"><Brand admin={admin} collapsed={collapsed}/><Navigation {...navigation} collapsed={collapsed}/><button type="button" className="crm-sidebar-collapse" onClick={toggleCollapse} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}><Icon name="menu" size={18}/>{!collapsed && "Collapse sidebar"}</button></aside>
+    <MuiShellSurface component="aside" className="crm-sidebar"><Brand admin={admin} collapsed={collapsed}/><Navigation {...navigation} collapsed={collapsed}/><MuiAction type="button" className="crm-sidebar-collapse" onClick={toggleCollapse} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand sidebar" : "Collapse sidebar"}><Icon name="menu" size={18}/>{!collapsed && "Collapse sidebar"}</MuiAction></MuiShellSurface>
     <main className="crm-main">
-      <header className="crm-topbar"><div className="crm-topbar-start"><button type="button" className="crm-mobile-trigger" aria-label="Open navigation" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}><Icon name="menu" size={20}/></button><span className="crm-module">{admin ? "Administration" : "My learning"}</span><span className="crm-topbar-divider" aria-hidden="true"/><span className="crm-route-name">{current?.label || "BoardTrack"}</span></div>
-        <details className="crm-account" ref={account}><summary aria-label="Account menu"><span className="crm-avatar">{initials(profile)}</span><span className="crm-account-name"><strong>{name}</strong><small>{role}</small></span><Icon name="chevron" size={14}/></summary><div className="crm-account-menu"><span className="crm-account-email">{profile?.email || name}</span>{!admin && <Link href="/profile" onClick={() => { account.current.open = false; }}>Profile &amp; Report</Link>}<button type="button" onClick={signOut} disabled={signingOut}><Icon name="logout" size={16}/> Sign out</button></div></details>
-      </header>
+      <MuiShellSurface component="header" className="crm-topbar"><div className="crm-topbar-start"><MuiAction type="button" className="crm-mobile-trigger" aria-label="Open navigation" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}><Icon name="menu" size={20}/></MuiAction><span className="crm-module">{admin ? "Administration" : "My learning"}</span><span className="crm-topbar-divider" aria-hidden="true"/><span className="crm-route-name">{current?.label || "Junior Genius"}</span></div>
+        <details className="crm-account" ref={account}><summary aria-label="Account menu"><span className="crm-avatar">{initials(profile)}</span><span className="crm-account-name"><strong>{name}</strong><small>{role}</small></span><Icon name="chevron" size={14}/></summary><div className="crm-account-menu"><span className="crm-account-email">{profile?.email || name}</span>{!admin && <Link href="/profile" onClick={() => { account.current.open = false; }}>Profile &amp; Report</Link>}<MuiAction type="button" onClick={signOut} disabled={signingOut}><Icon name="logout" size={16}/> Sign out</MuiAction></div></details>
+      </MuiShellSurface>
       <div className="crm-route-body" id="workspace-content" tabIndex={-1} ref={scroll} aria-label="Page content">{children}</div>
     </main>
-    <dialog className="crm-drawer" ref={drawer} aria-label="Navigation menu" onClick={e => { if (e.target === e.currentTarget) drawer.current?.close(); }}><div className="crm-drawer-inner"><div className="crm-drawer-header"><Brand admin={admin} onClick={() => drawer.current?.close()}/><button type="button" className="crm-icon-button" onClick={() => drawer.current?.close()} aria-label="Close navigation"><Icon name="close" size={20}/></button></div><Navigation {...navigation} onNavigate={() => drawer.current?.close()}/><button type="button" className="crm-sidebar-collapse" onClick={signOut} disabled={signingOut}><Icon name="logout" size={18}/> Sign out</button></div></dialog>
+    <dialog className="crm-drawer" ref={drawer} aria-label="Navigation menu" onClick={e => { if (e.target === e.currentTarget) drawer.current?.close(); }}><MuiShellSurface className="crm-drawer-inner"><div className="crm-drawer-header"><Brand admin={admin} onClick={() => drawer.current?.close()}/><MuiAction type="button" className="crm-icon-button" onClick={() => drawer.current?.close()} aria-label="Close navigation"><Icon name="close" size={20}/></MuiAction></div><Navigation {...navigation} onNavigate={() => drawer.current?.close()}/><MuiAction type="button" className="crm-sidebar-collapse" onClick={signOut} disabled={signingOut}><Icon name="logout" size={18}/> Sign out</MuiAction></MuiShellSurface></dialog>
   </div>;
 }

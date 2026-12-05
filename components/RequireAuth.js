@@ -1,5 +1,7 @@
 "use client";
 
+
+import { MuiAction, MuiActionLink, MuiSurface } from '@/components/MuiUI';
 import Link from "next/link";
 import { normalizeClass } from "@/lib/classes";
 import { useEffect } from "react";
@@ -34,8 +36,8 @@ export default function RequireAuth({ children, admin = false }) {
   const blocked = loading || !user || (admin && profile?.role !== "admin") || (!admin && profile?.role === "admin");
   if (blocked) return <PageSkeleton cards={6}/>;
 
-  if(!admin&&!normalizeClass(profile?.grade)&&path!=="/profile")return <section className="release-state"><h1>Choose your class</h1><p>Select your current class in your profile to open the correct learning materials. Your previous records are kept.</p><Link className="primary-btn" href="/profile">Open profile</Link></section>;
+  if(!admin&&!normalizeClass(profile?.grade)&&path!=="/profile")return <MuiSurface component="section" className="release-state"><h1>Choose your class</h1><p>Select your current class in your profile to open the correct learning materials. Your previous records are kept.</p><MuiActionLink className="primary-btn" href="/profile">Open profile</MuiActionLink></MuiSurface>;
   const needsCurriculum=["/dashboard","/subjects","/timetable","/skills","/words","/mock-tests","/ai-tutor","/prediction","/test-corner","/admin/planner","/admin/users"].some(p=>path===p||path.startsWith(p+"/"));
-  if(needsCurriculum&&!curriculum.rows) return curriculum.error?<div className="curriculum-panel" role="alert"><p>{curriculum.error}</p><button className="secondary-btn" onClick={curriculum.reload}>Retry curriculum</button></div>:<PageSkeleton cards={4}/>;
-  return <>{needsCurriculum&&curriculum.error&&<div className="curriculum-panel" role="status">Curriculum refresh failed. Last loaded curriculum is shown. <button className="secondary-btn" onClick={curriculum.reload}>Retry</button></div>}{children}</>;
+  if(needsCurriculum&&!curriculum.rows) return curriculum.error?<MuiSurface className="curriculum-panel" role="alert"><p>{curriculum.error}</p><MuiAction className="secondary-btn" onClick={curriculum.reload}>Retry curriculum</MuiAction></MuiSurface>:<PageSkeleton cards={4}/>;
+  return <>{needsCurriculum&&curriculum.error&&<MuiSurface className="curriculum-panel" role="status">Curriculum refresh failed. Last loaded curriculum is shown. <MuiAction className="secondary-btn" onClick={curriculum.reload}>Retry</MuiAction></MuiSurface>}{children}</>;
 }

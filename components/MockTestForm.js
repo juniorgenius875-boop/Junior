@@ -1,5 +1,7 @@
 "use client";
 
+
+import { MuiAction, MuiInput, MuiTextarea } from '@/components/MuiUI';
 import DateTimeField from "@/components/DateTimeField";
 
 import { useMemo, useState, useEffect, useRef } from "react";
@@ -131,8 +133,8 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
 
       <div className="form-grid three">
         <label>Date<DateTimeField type="date" required value={form.date} onChange={(e) => set("date", e.target.value)} /></label>
-        <label>Paper / source<input required maxLength={250} value={form.paperSource} onChange={(e) => set("paperSource", e.target.value)} /></label>
-        <label>Time taken (min)<input type="number" step="any" min="0" value={form.timeTaken} onChange={(e) => set("timeTaken", e.target.value)} /></label>
+        <label>Paper / source<MuiInput required maxLength={250} value={form.paperSource} onChange={(e) => set("paperSource", e.target.value)} /></label>
+        <label>Time taken (min)<MuiInput type="number" step="any" min="0" value={form.timeTaken} onChange={(e) => set("timeTaken", e.target.value)} /></label>
       </div>
 
       <div className="multi-subject-field">
@@ -143,7 +145,7 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
             const checked = form.subjects.includes(name);
             return (
               <label className={checked ? "subject-check active" : "subject-check"} key={slug}>
-                <input type="checkbox" checked={checked} onChange={() => toggleSubject(name)} />
+                <MuiInput type="checkbox" checked={checked} onChange={() => toggleSubject(name)} />
                 <span>{name}</span>
               </label>
             );
@@ -158,7 +160,7 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
             const checked = form.chapterIds.includes(chapter.id);
             return (
               <label className={checked ? "chapter-check active" : "chapter-check"} key={chapter.id}>
-                <input type="checkbox" checked={checked} onChange={() => toggleChapter(chapter.id)} />
+                <MuiInput type="checkbox" checked={checked} onChange={() => toggleChapter(chapter.id)} />
                 <span><small>{chapter.subject}</small>{chapter.title}</span>
               </label>
             );
@@ -167,32 +169,32 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
       </div>
 
       <div className="form-grid four">
-        <label>Marks obtained<input type="number" step="any" min="0" required value={form.marksObtained} onChange={(e) => set("marksObtained", e.target.value)} /></label>
-        <label>Total marks<input type="number" step="any" min="1" required value={form.totalMarks} onChange={(e) => set("totalMarks", e.target.value)} /></label>
-        <label>Target %<input type="number" step="any" min="0" max="100" value={form.target} onChange={(e) => set("target", e.target.value)} /></label>
-        <label>Unattempted<input type="number" step="any" min="0" value={form.unattemptedMarks} onChange={(e) => set("unattemptedMarks", e.target.value)} /></label>
+        <label>Marks obtained<MuiInput type="number" step="any" min="0" required value={form.marksObtained} onChange={(e) => set("marksObtained", e.target.value)} /></label>
+        <label>Total marks<MuiInput type="number" step="any" min="1" required value={form.totalMarks} onChange={(e) => set("totalMarks", e.target.value)} /></label>
+        <label>Target %<MuiInput type="number" step="any" min="0" max="100" value={form.target} onChange={(e) => set("target", e.target.value)} /></label>
+        <label>Unattempted<MuiInput type="number" step="any" min="0" value={form.unattemptedMarks} onChange={(e) => set("unattemptedMarks", e.target.value)} /></label>
       </div>
 
       <div className="loss-box">
         <div className="loss-box-title"><strong>Marks lost</strong><span>{metrics.totalMarksLost} marks</span></div>
         <div className="form-grid four">
-          <label>Careless<input type="number" step="any" min="0" value={form.carelessLoss} onChange={(e) => set("carelessLoss", e.target.value)} /></label>
-          <label>Concept<input type="number" step="any" min="0" value={form.conceptLoss} onChange={(e) => set("conceptLoss", e.target.value)} /></label>
-          <label>Time management<input type="number" step="any" min="0" value={form.timeMgmtLoss} onChange={(e) => set("timeMgmtLoss", e.target.value)} /></label>
-          <label>Other<input type="number" step="any" min="0" value={form.otherLoss} onChange={(e) => set("otherLoss", e.target.value)} /></label>
+          <label>Careless<MuiInput type="number" step="any" min="0" value={form.carelessLoss} onChange={(e) => set("carelessLoss", e.target.value)} /></label>
+          <label>Concept<MuiInput type="number" step="any" min="0" value={form.conceptLoss} onChange={(e) => set("conceptLoss", e.target.value)} /></label>
+          <label>Time management<MuiInput type="number" step="any" min="0" value={form.timeMgmtLoss} onChange={(e) => set("timeMgmtLoss", e.target.value)} /></label>
+          <label>Other<MuiInput type="number" step="any" min="0" value={form.otherLoss} onChange={(e) => set("otherLoss", e.target.value)} /></label>
         </div>
       </div>
 
       <div className="form-grid two">
-        <label>Main learning<textarea maxLength={2000} rows="3" value={form.mainLearning} onChange={(e) => set("mainLearning", e.target.value)} /></label>
-        <label>Next action<textarea maxLength={2000} rows="3" value={form.nextAction} onChange={(e) => set("nextAction", e.target.value)} /></label>
+        <label>Main learning<MuiTextarea maxLength={2000} rows="3" value={form.mainLearning} onChange={(e) => set("mainLearning", e.target.value)} /></label>
+        <label>Next action<MuiTextarea maxLength={2000} rows="3" value={form.nextAction} onChange={(e) => set("nextAction", e.target.value)} /></label>
       </div>
 
       <div className="mock-preview mock-preview-clean">
         <div><span>Score</span><strong>{metrics.scorePercent === null ? "—" : pct(metrics.scorePercent, 1)}</strong></div>
         <div><span>Gap</span><strong>{metrics.gap === null ? "—" : `${metrics.gap > 0 ? "+" : ""}${metrics.gap.toFixed(1)} pp`}</strong></div>
         <div><span>Potential</span><strong>{metrics.executionPotential === null ? "—" : pct(metrics.executionPotential, 1)}</strong></div>
-        <button className="primary-btn" disabled={saving}>{saving ? "Saving…" : "Save test"}</button>
+        <MuiAction className="primary-btn" disabled={saving}>{saving ? "Saving…" : "Save test"}</MuiAction>
       </div>
       </fieldset>
       {error && <div className="error-box" role="alert">{error}</div>}

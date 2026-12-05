@@ -1,5 +1,7 @@
 "use client";
 
+
+import { MuiAction, MuiInput, MuiSelect, MuiSurface, MuiTextarea } from '@/components/MuiUI';
 import { formatCivilDate } from "@/lib/uiDate";
 import DateTimeField from "@/components/DateTimeField";
 
@@ -91,7 +93,7 @@ function WordsContent() {
   return (
     <AppShell
       title="Words & Meanings"
-      actions={<button className="primary-btn compact desktop-action" onClick={() => setShowForm((v) => !v)}>{showForm ? "Close" : "Add word"}</button>}
+      actions={<MuiAction className="primary-btn compact desktop-action" onClick={() => setShowForm((v) => !v)}>{showForm ? "Close" : "Add word"}</MuiAction>}
     >
       <section className="stats-grid three compact-stats">
         <StatCard label="Words learned" value={words.length} />
@@ -99,65 +101,65 @@ function WordsContent() {
         <StatCard label="Subjects" value={usedSubjects.size} tone="purple" />
       </section>
 
-      <button className="primary-btn mobile-add" onClick={() => setShowForm((v) => !v)}>{showForm ? "Close" : "Add word"}</button>
+      <MuiAction className="primary-btn mobile-add" onClick={() => setShowForm((v) => !v)}>{showForm ? "Close" : "Add word"}</MuiAction>
 
       {showForm && (
-        <section className="panel-card form-panel">
+        <MuiSurface component="section" className="panel-card form-panel">
           <div className="section-heading"><h2>Add word & meaning</h2></div>
           <form className="vocab-form" onSubmit={addWord}>
             <div className="form-grid two">
-              <label>Word<input name="word" autoFocus /></label>
-              <label>Meaning<input name="meaning" /></label>
+              <label>Word<MuiInput name="word" autoFocus /></label>
+              <label>Meaning<MuiInput name="meaning" /></label>
             </div>
             <div className="form-grid two">
               <label>Subject
-                <select name="subject" defaultValue="General">
+                <MuiSelect name="subject" defaultValue="General">
                   <option>General</option>
                   {SUBJECT_ORDER.map((slug) => <option key={slug}>{SUBJECTS[slug].name}</option>)}
-                </select>
+                </MuiSelect>
               </label>
               <label>Learned on<DateTimeField name="learnedOn" type="date" defaultValue={dateKey()} /></label>
             </div>
-            <label>Example sentence<textarea name="exampleSentence" /></label>
-            <label>Note<textarea name="notes" /></label>
+            <label>Example sentence<MuiTextarea name="exampleSentence" /></label>
+            <label>Note<MuiTextarea name="notes" /></label>
             {error && <div className="error-box">{error}</div>}
-            <div className="form-actions-right"><button type="button" className="ghost-btn compact" onClick={() => setShowForm(false)}>Cancel</button><button className="primary-btn compact" disabled={saving}>{saving ? "Saving…" : "Save word"}</button></div>
+            <div className="form-actions-right"><MuiAction type="button" className="ghost-btn compact" onClick={() => setShowForm(false)}>Cancel</MuiAction><MuiAction className="primary-btn compact" disabled={saving}>{saving ? "Saving…" : "Save word"}</MuiAction></div>
           </form>
-        </section>
+        </MuiSurface>
       )}
 
-      <section className="panel-card">
+      <MuiSurface component="section" className="panel-card">
         <div className="vocab-toolbar">
           <h2>{filtered.length} {filtered.length === 1 ? "word" : "words"}</h2>
           <div className="vocab-filters">
-            <input className="search-input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search" />
-            <select value={subjectFilter} onChange={(e) => setSubjectFilter(e.target.value)}>
+            <MuiInput className="search-input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search" />
+            <MuiSelect value={subjectFilter} onChange={(e) => setSubjectFilter(e.target.value)}>
               <option>All</option>
               <option>General</option>
               {SUBJECT_ORDER.map((slug) => <option key={slug}>{SUBJECTS[slug].name}</option>)}
-            </select>
+            </MuiSelect>
           </div>
         </div>
 
         {filtered.length ? (
           <div className="vocab-grid">
             {filtered.map((item) => (
-              <article className="vocab-card vocab-card-clean" key={item.id}>
+              <MuiSurface component="article" className="vocab-card vocab-card-clean" key={item.id}>
                 <div className="vocab-card-top">
                   <div><div><small>{item.subject || "General"}</small><h3>{item.word}</h3></div></div>
-                  <button className="danger-text" onClick={() => deleteVocabularyWord(user.uid, item.id)}>Delete</button>
+                  <MuiAction className="danger-text" onClick={() => deleteVocabularyWord(user.uid, item.id)}>Delete</MuiAction>
                 </div>
                 <div className="meaning-box"><span>Meaning</span><p>{item.meaning}</p></div>
                 {item.exampleSentence && <div className="example-box"><span>Example</span><p>“{item.exampleSentence}”</p></div>}
                 {item.notes && <p className="vocab-note">{item.notes}</p>}
                 <small className="vocab-date">{displayDate(item.learnedOn)}</small>
-              </article>
+              </MuiSurface>
             ))}
           </div>
         ) : (
           <div className="empty-state compact-empty"><strong>No words found</strong></div>
         )}
-      </section>
+      </MuiSurface>
     </AppShell>
   );
 }

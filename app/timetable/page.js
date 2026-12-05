@@ -1,5 +1,7 @@
 "use client";
 
+
+import { MuiAction, MuiInput, MuiSelect, MuiStatus, MuiSurface, MuiTextarea } from '@/components/MuiUI';
 import { businessToday, learningMode } from "@/lib/learningDashboard";
 import { scheduleError, conflicts, scheduleState, dateLabel } from '@/lib/schedule.mjs';
 import StudyCalendar from '@/components/StudyCalendar';
@@ -156,11 +158,11 @@ function TimetableContent() {
   }
 
   return (
-    <AppShell title="Timetable" actions={<button className="primary-btn compact desktop-action" disabled={saving||!ready||loading||!!feedError} onClick={() => setShowForm((value) => !value)}>{showForm ? "Close" : "Add activity"}</button>}>
+    <AppShell title="Timetable" actions={<MuiAction className="primary-btn compact desktop-action" disabled={saving||!ready||loading||!!feedError} onClick={() => setShowForm((value) => !value)}>{showForm ? "Close" : "Add activity"}</MuiAction>}>
       <StudyCalendar date={selectedDate} onDate={setSelectedDate} mode={mode} onMode={setMode} activities={activities}/>
-      {trackerError&&<div className="error-box" role="alert">{trackerError} <button className="ghost-btn compact" onClick={retryTracker}>Retry</button></div>}
-      {feedError&&<div className="error-box" role="alert">{feedError} <button className="ghost-btn compact" onClick={()=>setAttempt(n=>n+1)}>Retry</button></div>}
-      {loading&&!feedError&&<div role="status" className="panel-card">Loading study activities…</div>}
+      {trackerError&&<div className="error-box" role="alert">{trackerError} <MuiAction className="ghost-btn compact" onClick={retryTracker}>Retry</MuiAction></div>}
+      {feedError&&<div className="error-box" role="alert">{feedError} <MuiAction className="ghost-btn compact" onClick={()=>setAttempt(n=>n+1)}>Retry</MuiAction></div>}
+      {loading&&!feedError&&<MuiSurface role="status" className="panel-card">Loading study activities…</MuiSurface>}
       <section className="stats-grid four compact-stats timetable-stats">
         <StatCard label="Activities" value={loading?"—":counts.total} />
         <StatCard label="Completed" value={loading?"—":counts.completed} tone="success" />
@@ -168,37 +170,37 @@ function TimetableContent() {
         <StatCard label="Overdue / missed" value={loading?"—":counts.missed} tone={counts.missed ? "danger" : "success"} />
       </section>
 
-      <button className="primary-btn mobile-add" disabled={saving||!ready||loading||!!feedError} onClick={() => setShowForm((value) => !value)}>{showForm ? "Close" : "Add activity"}</button>
+      <MuiAction className="primary-btn mobile-add" disabled={saving||!ready||loading||!!feedError} onClick={() => setShowForm((value) => !value)}>{showForm ? "Close" : "Add activity"}</MuiAction>
 
       {showForm && (
-        <section className="panel-card form-panel">
+        <MuiSurface component="section" className="panel-card form-panel">
           <div className="section-heading"><h2>Add study activity</h2></div>
           <form className="study-activity-form" onSubmit={addActivity}><fieldset disabled={saving||!ready||!!feedError} className="study-fieldset">
             <div className="form-grid two">
-              <label>Subject<select name="subjectSlug" value={activitySubjectSlug} onChange={(e) => changeActivitySubject(e.target.value)} required>{SUBJECT_ORDER.map((slug) => <option key={slug} value={slug}>{SUBJECTS[slug].name}</option>)}</select></label>
-              <label>Chapter<select name="chapterId" value={activityChapterId} onChange={(e) => setActivityChapterId(e.target.value)} required>{selectedActivityChapters.map((chapter) => <option key={chapter.id} value={chapter.id}>{chapter.title}</option>)}</select></label>
+              <label>Subject<MuiSelect name="subjectSlug" value={activitySubjectSlug} onChange={(e) => changeActivitySubject(e.target.value)} required>{SUBJECT_ORDER.map((slug) => <option key={slug} value={slug}>{SUBJECTS[slug].name}</option>)}</MuiSelect></label>
+              <label>Chapter<MuiSelect name="chapterId" value={activityChapterId} onChange={(e) => setActivityChapterId(e.target.value)} required>{selectedActivityChapters.map((chapter) => <option key={chapter.id} value={chapter.id}>{chapter.title}</option>)}</MuiSelect></label>
             </div>
             <div className="form-grid two">
-              <label>Activity title<input name="title" autoFocus /></label>
-              <label>Type<select name="activityType" defaultValue="Study">{ACTIVITY_TYPES.map((type) => <option key={type} value={type}>{stageName(type)}</option>)}</select></label>
+              <label>Activity title<MuiInput name="title" autoFocus /></label>
+              <label>Type<MuiSelect name="activityType" defaultValue="Study">{ACTIVITY_TYPES.map((type) => <option key={type} value={type}>{stageName(type)}</option>)}</MuiSelect></label>
             </div>
             <div className="form-grid four">
               <label>Date<DateTimeField name="scheduledDate" type="date" defaultValue={selectedDate} required /></label>
               <label>Start time<DateTimeField name="startTime" type="time" /></label>
               <label>End time<DateTimeField name="endTime" type="time" /></label>
-              <label>Status<select name="status" defaultValue="NOT_STARTED"><option value="NOT_STARTED">Assigned</option><option value="IN_PROGRESS">In progress</option><option value="COMPLETED">Completed</option><option value="MISSED">Missed</option></select></label>
+              <label>Status<MuiSelect name="status" defaultValue="NOT_STARTED"><option value="NOT_STARTED">Assigned</option><option value="IN_PROGRESS">In progress</option><option value="COMPLETED">Completed</option><option value="MISSED">Missed</option></MuiSelect></label>
             </div>
-            <label>Notes<textarea name="notes" /></label>
+            <label>Notes<MuiTextarea name="notes" /></label>
             {error && <div className="error-box">{error}</div>}
-            <div className="form-actions-right"><button type="button" className="ghost-btn compact" onClick={() => setShowForm(false)}>Cancel</button><button className="primary-btn compact" disabled={saving}>{saving ? "Saving…" : "Add activity"}</button></div>
+            <div className="form-actions-right"><MuiAction type="button" className="ghost-btn compact" onClick={() => setShowForm(false)}>Cancel</MuiAction><MuiAction className="primary-btn compact" disabled={saving}>{saving ? "Saving…" : "Add activity"}</MuiAction></div>
           </fieldset></form>
-        </section>
+        </MuiSurface>
       )}
 
-      <section className="panel-card">
-        <div className="section-heading"><h2>{dateLabel(selectedDate)} · {loading?'Activities':`${dayActivities.length} activities`}</h2><button className="ghost-btn compact" disabled={repairing||!ready} onClick={repair}>{repairing?'Checking…':'Repair chapter links'}</button></div>
+      <MuiSurface component="section" className="panel-card">
+        <div className="section-heading"><h2>{dateLabel(selectedDate)} · {loading?'Activities':`${dayActivities.length} activities`}</h2><MuiAction className="ghost-btn compact" disabled={repairing||!ready} onClick={repair}>{repairing?'Checking…':'Repair chapter links'}</MuiAction></div>
         {repairMessage&&<p role="status">{repairMessage}</p>}
-        <div className="study-filter-bar"><input aria-label="Search activities" placeholder="Search activities" value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="Filter by status" value={filter} onChange={e=>setFilter(e.target.value)}>{['All','Assigned','Pending','In progress','Completed','Overdue','Missed'].map(v=><option key={v}>{v}</option>)}</select></div>
+        <div className="study-filter-bar"><MuiInput aria-label="Search activities" placeholder="Search activities" value={search} onChange={e=>setSearch(e.target.value)}/><MuiSelect aria-label="Filter by status" value={filter} onChange={e=>setFilter(e.target.value)}>{['All','Assigned','Pending','In progress','Completed','Overdue','Missed'].map(v=><option key={v}>{v}</option>)}</MuiSelect></div>
         {loading ? null : visibleActivities.length ? (
           <div className="activity-list">
             {visibleActivities.map((activity) => {
@@ -206,21 +208,21 @@ function TimetableContent() {
               const tone = label==="Completed"?"success":["Overdue","Missed"].includes(label)?"danger":label==="In progress"?"blue":"neutral";
               const chapterTitle = activity.chapterTitle || activity.linkedChapterTitle || "";
               return (
-                <article className={`activity-card status-${label.toLowerCase().replaceAll(" ", "-")}`} key={activity.id}>
+                <MuiSurface component="article" className={`activity-card status-${label.toLowerCase().replaceAll(" ", "-")}`} key={activity.id}>
                   <div className="activity-time"><strong>{displayTime(activity)}</strong></div>
                   <div className="activity-main">
-                    <div className="activity-title-row"><strong>{activity.title}</strong><span className={`pill ${tone}`}>{label}</span></div>
+                    <div className="activity-title-row"><strong>{activity.title}</strong><MuiStatus className={`pill ${tone}`}>{label}</MuiStatus></div>
                     <small>{activity.subject || "General"}{chapterTitle ? ` • ${chapterTitle}` : ""}{` • ${stageName(activity.activityType || "Study")}`}</small>
                     {activity.assignedByAdmin && <small>Assigned by {activity.assignedByName || "Admin"}{activity.priority ? ` • ${String(activity.priority).toLowerCase()} priority` : ""}</small>}
                     {activity.notes && !String(activity.notes).startsWith("Automatically linked to") && <p>{activity.notes}</p>}
                     <ActivityScheduleActions key={`${user.uid}:${activity.id}`} uid={user.uid} activity={activity} activities={activities} onReschedule={setSelectedDate}/>
                   </div>
-                </article>
+                </MuiSurface>
               );
             })}
           </div>
         ) : <div className="empty-state compact-empty"><strong>{dayActivities.length?"No matching activities":"No activities on this day"}</strong></div>}
-      </section>
+      </MuiSurface>
     </AppShell>
   );
 }

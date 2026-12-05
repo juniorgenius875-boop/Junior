@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+
+import { MuiAction, MuiSurface } from '@/components/MuiUI';
+import { Alert, Button, CircularProgress, InputAdornment, TextField } from "@mui/material";
+import { Suspense, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import ClassField from "@/components/ClassField";
 import { authApi } from "@/lib/api";
+import Link from "next/link";
 import Icon from "@/components/Icons";
 import styles from "./login.module.css";
 
@@ -15,10 +19,11 @@ const features = [
   ["chat", "Learning tutor", "Get help with school topics."],
 ];
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
   const { user, profile, loading, login, register } = useAuth();
-  const [mode, setMode] = useState("login");
+  const searchParams = useSearchParams();
+  const mode = searchParams.get("mode") === "register" ? "register" : "login";
   const [name, setName] = useState("");
   const [grade, setGrade] = useState("");
   const [email, setEmail] = useState("");
@@ -45,7 +50,7 @@ export default function LoginPage() {
 
   function switchMode(next) {
     if (busy) return;
-    setMode(next);
+    router.replace(next === "register" ? "/login?mode=register" : "/login", { scroll: false });
     setError("");
     setPassword("");
     setShowPassword(false);
@@ -66,10 +71,11 @@ export default function LoginPage() {
 
   return (
     <main className={styles.page} data-learning-theme="entry">
+      <Link href="/" className={styles.backHome}><Icon name="home" size={18}/> Back to home</Link>
       <div className={styles.layout}>
-        <aside className={styles.intro} aria-label="About BoardTrack">
+        <MuiSurface component="aside" className={styles.intro} aria-label="About Junior Genius">
           <div className={styles.brand}>
-            <span className={styles.mark} aria-hidden="true"><Icon name="bolt" size={22}/></span>
+            <span className={styles.mark} aria-hidden="true"><Icon name="junior" size={22}/></span>
             <div><strong>Junior Genius</strong><small>Classes 1–10</small></div>
           </div>
           <div className={styles.introContent}>
@@ -78,16 +84,16 @@ export default function LoginPage() {
           </div>
           <div className={styles.features}>
             {features.map(([icon, title, description]) => (
-              <div className={styles.feature} key={title}>
+              <MuiSurface className={styles.feature} key={title}>
                 <span className={styles.featureIcon} aria-hidden="true"><Icon name={icon} size={19}/></span>
                 <div><strong>{title}</strong><small>{description}</small></div>
-              </div>
+              </MuiSurface>
             ))}
           </div>
-        </aside>
-        <section className={styles.card} aria-labelledby="auth-title">
+        </MuiSurface>
+        <MuiSurface component="section" className={styles.card} aria-labelledby="auth-title">
           <div className={`${styles.brand} ${styles.mobileBrand}`}>
-            <span className={styles.mark} aria-hidden="true"><Icon name="bolt" size={22}/></span>
+            <span className={styles.mark} aria-hidden="true"><Icon name="junior" size={22}/></span>
             <div><strong>Junior Genius</strong><small>Classes 1–10</small></div>
           </div>
           <div className={styles.heading}>
@@ -95,39 +101,37 @@ export default function LoginPage() {
             <p>{registering ? "Enter your details and select your class." : "Enter your email and password to continue."}</p>
           </div>
           <div className={styles.modeSwitch} role="group" aria-label="Account action">
-            <button type="button" aria-pressed={!registering} disabled={busy} onClick={() => switchMode("login")}>Sign in</button>
-            <button type="button" aria-pressed={registering} disabled={busy} onClick={() => switchMode("register")}>Create account</button>
+            <MuiAction type="button" aria-pressed={!registering} disabled={busy} onClick={() => switchMode("login")}>Sign in</MuiAction>
+            <MuiAction type="button" aria-pressed={registering} disabled={busy} onClick={() => switchMode("register")}>Create account</MuiAction>
           </div>
           {registering && policy === "disabled" ? (
             <div className={styles.notice} role="status">Public registration is disabled by your administrator. Please contact them to create an account.</div>
           ) : (
             <form className={styles.form} onSubmit={submit}>
               {registering && <>
-                <label>Student name<input autoComplete="name" placeholder="Enter your full name" value={name} onChange={e => setName(e.target.value)} required disabled={busy}/></label>
+                <TextField fullWidth label="Student name" autoComplete="name" placeholder="Enter your full name" value={name} onChange={e => setName(e.target.value)} required disabled={busy}/>
                 <label>Class<ClassField value={grade} onChange={setGrade} disabled={busy}/></label>
               </>}
-              <label>Email<input type="email" autoComplete="email" placeholder="Enter your email" value={email} onChange={e => setEmail(e.target.value)} required disabled={busy}/></label>
-              <div className={styles.passwordField}>
-                <label htmlFor="auth-password">Password</label>
-                <div className={styles.passwordRow}>
-                  <input id="auth-password" autoComplete={registering ? "new-password" : "current-password"} type={showPassword ? "text" : "password"} placeholder={registering ? "At least 6 characters" : "Enter your password"} value={password} onChange={e => setPassword(e.target.value)} required minLength={registering ? 6 : undefined} disabled={busy}/>
-                  <button type="button" className={styles.showPassword} aria-pressed={showPassword} onClick={() => setShowPassword(v => !v)}>{showPassword ? "Hide" : "Show"}</button>
-                </div>
-              </div>
-              {error && <div className={styles.error} role="alert">{error}</div>}
-              <button type="submit" className={styles.submit} disabled={busy}>{busy ? "Please wait…" : registering ? "Create account" : "Sign in"}</button>
+              <TextField fullWidth label="Email" type="email" autoComplete="email" placeholder="Enter your email" value={email} onChange={e => setEmail(e.target.value)} required disabled={busy}/>
+              <TextField fullWidth id="auth-password" label="Password" autoComplete={registering ? "new-password" : "current-password"} type={showPassword ? "text" : "password"} placeholder={registering ? "At least 6 characters" : "Enter your password"} value={password} onChange={e => setPassword(e.target.value)} required disabled={busy} slotProps={{htmlInput:{minLength:registering?6:undefined},input:{endAdornment:<InputAdornment position="end"><Button type="button" size="small" aria-pressed={showPassword} onClick={()=>setShowPassword(v=>!v)}>{showPassword?"Hide":"Show"}</Button></InputAdornment>}}}/>
+              {error && <Alert severity="error">{error}</Alert>}
+              <Button variant="contained" type="submit" className={styles.submit} disabled={busy}>{busy ? "Please wait…" : registering ? "Create account" : "Sign in"}</Button>
             </form>
           )}
           {registering && policy === "unknown" && <div className={styles.notice} role="status">
             Registration availability could not be checked. You can try creating an account; the server will verify whether registration is allowed.
-            <button type="button" className={styles.link} onClick={() => setPolicyRetry(n => n + 1)}>Retry availability check</button>
+            <MuiAction type="button" className={styles.link} onClick={() => setPolicyRetry(n => n + 1)}>Retry availability check</MuiAction>
           </div>}
           <div className={styles.footer}>
-            <span>{registering ? "Already have an account?" : "New to BoardTrack?"}</span>
-            <button type="button" className={styles.link} disabled={busy} onClick={() => switchMode(registering ? "login" : "register")}>{registering ? "Sign in" : "Create an account"}</button>
+            <span>{registering ? "Already have an account?" : "New to Junior Genius?"}</span>
+            <MuiAction type="button" className={styles.link} disabled={busy} onClick={() => switchMode(registering ? "login" : "register")}>{registering ? "Sign in" : "Create an account"}</MuiAction>
           </div>
-        </section>
+        </MuiSurface>
       </div>
     </main>
   );
+}
+
+export default function LoginPage() {
+  return <Suspense fallback={<div className="center-screen"><CircularProgress aria-label="Opening sign in"/></div>}><LoginContent/></Suspense>;
 }

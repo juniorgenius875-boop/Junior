@@ -1,5 +1,7 @@
 "use client";
 
+
+import { MuiAction, MuiInput, MuiSelect, MuiStatus, MuiSurface, MuiTextarea } from '@/components/MuiUI';
 import StudyCalendar from "@/components/StudyCalendar";
 import ActivityScheduleActions from "@/components/ActivityScheduleActions";
 import {istDate,scheduleState,scheduleError,conflicts} from "@/lib/schedule.mjs";
@@ -187,20 +189,20 @@ function AdminPlannerContent() {
 
   return (
     <AppShell admin title="Work planner" actions={<span className="planner-student-name">{selectedStudent?.name || "Select student"}</span>}>
-      <section className="panel-card planner-selector-card">
+      <MuiSurface component="section" className="panel-card planner-selector-card">
         <div className="form-grid two planner-selector-grid">
           <label>Student
-            <select value={selectedUid} disabled={saving} onChange={(event) => {setSelectedUid(event.target.value);setMessage("");setError("");}}>
+            <MuiSelect value={selectedUid} disabled={saving} onChange={(event) => {setSelectedUid(event.target.value);setMessage("");setError("");}}>
               {students.map((student) => <option key={student.id} value={student.id}>{student.name || student.email}</option>)}
-            </select>
+            </MuiSelect>
           </label>
           <label>Monitor date<DateTimeField type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} /></label>
         </div>
-      </section>
+      </MuiSurface>
 
       <StudyCalendar date={selectedDate} onDate={setSelectedDate} mode={mode} onMode={setMode} activities={activities}/>
-      {feedError&&<div role="alert" className="error-box">{feedError} <button className="ghost-btn compact" onClick={()=>setAttempt(n=>n+1)}>Retry</button></div>}
-      {selectedUid&&loading&&!feedError&&<div role="status" className="panel-card">Loading student schedule…</div>}
+      {feedError&&<div role="alert" className="error-box">{feedError} <MuiAction className="ghost-btn compact" onClick={()=>setAttempt(n=>n+1)}>Retry</MuiAction></div>}
+      {selectedUid&&loading&&!feedError&&<MuiSurface role="status" className="panel-card">Loading student schedule…</MuiSurface>}
       <section className="stats-grid four compact-stats">
         <StatCard label="Tasks" value={loading?"—":counts.total} />
         <StatCard label="Assigned" value={loading?"—":counts.assigned} />
@@ -209,44 +211,44 @@ function AdminPlannerContent() {
       </section>
 
       {!loading&&<div className="admin-visual-grid planner-visual-grid">
-        <section className="panel-card"><TaskStatusGraphic activities={dayActivities} title={humanDate(selectedDate)} /></section>
-        <section className="panel-card"><WeeklyTaskChart activities={activities} title="Student execution" /></section>
+        <MuiSurface component="section" className="panel-card"><TaskStatusGraphic activities={dayActivities} title={humanDate(selectedDate)} /></MuiSurface>
+        <MuiSurface component="section" className="panel-card"><WeeklyTaskChart activities={activities} title="Student execution" /></MuiSurface>
       </div>
 
       }
       <div className="planner-main-grid">
-        <section className="panel-card form-panel">
+        <MuiSurface component="section" className="panel-card form-panel">
           <div className="section-heading"><h2>Assign work</h2></div>
           <form key={selectedUid} className="study-activity-form" onSubmit={assignWork}><fieldset className="study-fieldset" disabled={saving||loading||!!feedError||!selectedStudent}>
             <div className="form-grid two">
               <label>Subject
-                <select value={subjectSlug} onChange={(event) => changeSubject(event.target.value)}>
+                <MuiSelect value={subjectSlug} onChange={(event) => changeSubject(event.target.value)}>
                   {SUBJECT_ORDER.map((slug) => <option key={slug} value={slug}>{SUBJECTS[slug].name}</option>)}
-                </select>
+                </MuiSelect>
               </label>
               <label>Chapter
-                <select value={chapterId} onChange={(event) => setChapterId(event.target.value)}>
+                <MuiSelect value={chapterId} onChange={(event) => setChapterId(event.target.value)}>
                   {chapters.map((chapter) => <option key={chapter.id} value={chapter.id}>{chapter.title}</option>)}
-                </select>
+                </MuiSelect>
               </label>
             </div>
 
             <div className="form-grid two">
               <label>Work type
-                <select value={workType} onChange={(event) => setWorkType(event.target.value)}>
+                <MuiSelect value={workType} onChange={(event) => setWorkType(event.target.value)}>
                   {WORK_TYPES.map((item) => <option key={item.value} value={item.value}>{stageName(item.label)}</option>)}
-                </select>
+                </MuiSelect>
               </label>
               <label>Priority
-                <select name="priority" defaultValue="NORMAL">
+                <MuiSelect name="priority" defaultValue="NORMAL">
                   <option value="LOW">Low</option>
                   <option value="NORMAL">Normal</option>
                   <option value="HIGH">High</option>
-                </select>
+                </MuiSelect>
               </label>
             </div>
 
-            {!WORK_TYPES.find((item) => item.value === workType)?.stageKey && <label>Task title<input name="title" placeholder="Optional custom title" /></label>}
+            {!WORK_TYPES.find((item) => item.value === workType)?.stageKey && <label>Task title<MuiInput name="title" placeholder="Optional custom title" /></label>}
 
             <div className="form-grid three">
               <label>Date<DateTimeField name="scheduledDate" type="date" defaultValue={selectedDate} key={selectedDate} required /></label>
@@ -254,35 +256,35 @@ function AdminPlannerContent() {
               <label>To<DateTimeField name="endTime" type="time" /></label>
             </div>
 
-            <label>Notes<textarea name="notes" rows="3" /></label>
+            <label>Notes<MuiTextarea name="notes" rows="3" /></label>
             {message && <div className="success-box">{message}</div>}
             {error && <div className="error-box">{error}</div>}
-            <button className="primary-btn" disabled={saving || !selectedUid}>{saving ? "Assigning…" : "Assign work"}</button>
+            <MuiAction className="primary-btn" disabled={saving || !selectedUid}>{saving ? "Assigning…" : "Assign work"}</MuiAction>
           </fieldset></form>
-        </section>
+        </MuiSurface>
 
-        <section className="panel-card planner-day-panel">
+        <MuiSurface component="section" className="panel-card planner-day-panel">
           <div className="section-heading planner-day-heading">
             <div><h2>{humanDate(selectedDate)}</h2><small>{dayActivities.length} tasks</small></div>
-            <div className="date-step-actions"><button className="ghost-btn compact" onClick={() => setSelectedDate(shiftDateKey(selectedDate, -1))}>Previous</button><button className="ghost-btn compact" onClick={() => setSelectedDate(shiftDateKey(selectedDate, 1))}>Next</button></div>
+            <div className="date-step-actions"><MuiAction className="ghost-btn compact" onClick={() => setSelectedDate(shiftDateKey(selectedDate, -1))}>Previous</MuiAction><MuiAction className="ghost-btn compact" onClick={() => setSelectedDate(shiftDateKey(selectedDate, 1))}>Next</MuiAction></div>
           </div>
 
           {loading ? null : dayActivities.length ? (
             <div className="planner-task-list">
               {dayActivities.map((activity) => (
-                <article className="planner-task-card" key={activity.id}>
+                <MuiSurface component="article" className="planner-task-card" key={activity.id}>
                   <div className="planner-task-head">
                     <div><strong>{activity.title}</strong><small>{displayTime(activity)} · {activity.subject || "General"}{activity.chapterTitle || activity.linkedChapterTitle ? ` · ${activity.chapterTitle || activity.linkedChapterTitle}` : ""}</small></div>
-                    <span className={`pill ${taskStatusTone(activity)}`}>{scheduleState(activity)}</span>
+                    <MuiStatus className={`pill ${taskStatusTone(activity)}`}>{scheduleState(activity)}</MuiStatus>
                   </div>
                   <div className="planner-task-meta"><span>{String(activity.priority || "NORMAL").toLowerCase()} priority</span>{activity.assignedByAdmin && <span>Admin assigned</span>}</div>
                   {activity.notes && !String(activity.notes).startsWith("Automatically linked to") && <p>{activity.notes}</p>}
                   <ActivityScheduleActions key={`${selectedUid}:${activity.id}`} admin uid={selectedUid} activity={activity} activities={activities} onReschedule={setSelectedDate}/>
-                </article>
+                </MuiSurface>
               ))}
             </div>
           ) : <div className="empty-state compact-empty"><strong>No work on this day</strong></div>}
-        </section>
+        </MuiSurface>
       </div>
     </AppShell>
   );

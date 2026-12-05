@@ -1,5 +1,8 @@
 "use client";
+import CurriculumLabel from "@/components/CurriculumLabel";
 
+
+import { MuiAction, MuiInput, MuiStatus, MuiSurface } from '@/components/MuiUI';
 import DateTimeField from "@/components/DateTimeField";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -49,7 +52,7 @@ function CutBlock({ title, planned, actual, startTime, endTime, test, onChange }
         <label>From<DateTimeField type="time" value={startTime.value || ""} onChange={(e) => onChange(startTime.key, e.target.value)} /></label>
         <label>To<DateTimeField type="time" value={endTime.value || ""} onChange={(e) => onChange(endTime.key, e.target.value)} /></label>
       </div>
-      <label>{`${title} test %`}<input inputMode="decimal" type="number" min="0" max="100" value={test.value ?? ""} onChange={(e) => onChange(test.key, e.target.value)} /></label>
+      <label>{`${title} test %`}<MuiInput inputMode="decimal" type="number" min="0" max="100" value={test.value ?? ""} onChange={(e) => onChange(test.key, e.target.value)} /></label>
     </div>
   );
 }
@@ -102,13 +105,13 @@ export default function ChapterCard({ uid, chapter, subjectSlug, saved, settings
   }
 
   return (
-    <article ref={cardRef} id={`chapter-${chapter.id}`} className={`chapter-card ${open ? "open" : ""}`}>
-      <button type="button" aria-expanded={open} className="chapter-summary" onClick={() => setOpen((value) => !value)}>
+    <MuiSurface component="article" ref={cardRef} id={`chapter-${chapter.id}`} className={`chapter-card ${open ? "open" : ""}`}>
+      <MuiAction type="button" aria-expanded={open} className="chapter-summary" onClick={() => setOpen((value) => !value)}>
         <div className="chapter-copy">
-          <small>{chapter.section || chapter.group || "Chapter"}</small>
+          <small><CurriculumLabel value={chapter.section || chapter.group} fallback="Chapter"/></small>
           <strong>{chapter.title}</strong>
           <div className="chapter-meta">
-            <span className={`pill ${displayStatus==="Learned"?"success":statusTone(metrics.readiness)}`}>{displayStatus}</span>
+            <MuiStatus className={`pill ${displayStatus==="Learned"?"success":statusTone(metrics.readiness)}`}>{displayStatus}</MuiStatus>
             {metrics.maxDelay > 0 && <span className="delay-chip">+{metrics.maxDelay}d</span>}
           </div>
         </div>
@@ -117,11 +120,11 @@ export default function ChapterCard({ uid, chapter, subjectSlug, saved, settings
           <small>{metrics.trend === null ? `Target ${chapter.target}%` : pp(metrics.trend)}</small>
           <span className="chapter-details-label">{open ? "Close" : "Details"}</span>
         </div>
-      </button>
+      </MuiAction>
 
       {open && (
         <div className="chapter-body">
-          {mode==="primary"&&<div className="learning-stage-tabs" aria-label="Learning stages">{labels.map((label,i)=><button type="button" key={label} className="filter-chip" aria-pressed={stage===i} onClick={()=>setStage(i)}>{label}</button>)}</div>}
+          {mode==="primary"&&<div className="learning-stage-tabs" aria-label="Learning stages">{labels.map((label,i)=><MuiAction type="button" key={label} className="filter-chip" aria-pressed={stage===i} onClick={()=>setStage(i)}>{label}</MuiAction>)}</div>}
           <fieldset className="learning-stage-fields" disabled={saving}><div className={`revision-grid ${mode==="primary"?"learning-single-stage":""}`}>
             <div hidden={mode==="primary"&&stage!==0}><CutBlock
               title={labels[0]}
@@ -156,11 +159,11 @@ export default function ChapterCard({ uid, chapter, subjectSlug, saved, settings
             <div><strong>{displayStatus}</strong><small>Latest {metrics.latest === null ? "—" : `${Math.round(metrics.latest)}%`}</small></div>
             <div className="save-actions">
               {dirty&&!message&&<span className="muted">Unsaved changes</span>}{message && <span role="status" className={message === "Saved" ? "save-ok" : "save-error"}>{message}</span>}
-              <button className="primary-btn compact" onClick={save} disabled={saving}>{saving ? "Saving…" : "Save"}</button>
+              <MuiAction className="primary-btn compact" onClick={save} disabled={saving}>{saving ? "Saving…" : "Save"}</MuiAction>
             </div>
           </div>
         </div>
       )}
-    </article>
+    </MuiSurface>
   );
 }

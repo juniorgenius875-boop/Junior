@@ -1,5 +1,7 @@
 "use client";
 
+
+import { MuiAction, MuiSurface } from '@/components/MuiUI';
 import { useEffect, useMemo, useRef } from "react";
 import Icon from "@/components/Icons";
 
@@ -107,7 +109,7 @@ export function AnalyticsModal({ open, title, subtitle, onClose, children, wide 
   const ref = useRef(null);
   useEffect(() => { const node=ref.current; if(!node)return; if(open&&!node.open)node.showModal();else if(!open&&node.open)node.close(); }, [open]);
   return <dialog ref={ref} className={`analytics-modal crm-dialog${wide ? " wide" : ""}`} aria-label={title} onCancel={event=>{event.preventDefault();onClose?.();}} onClick={event=>{if(event.target===event.currentTarget)onClose?.();}}>
-    <div className="crm-dialog-inner"><header className="analytics-modal-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div><button type="button" className="analytics-modal-close" onClick={onClose} aria-label="Close"><Icon name="close" size={18}/></button></header>
-    <div className="analytics-modal-body">{open&&children}</div></div>
+    <MuiSurface className="crm-dialog-inner"><header className="analytics-modal-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div><MuiAction type="button" className="analytics-modal-close" onClick={onClose} aria-label="Close"><Icon name="close" size={18}/></MuiAction></header>
+    <div className="analytics-modal-body">{open&&children}</div></MuiSurface>
   </dialog>;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+
+import { MuiAction, MuiInput, MuiStatus, MuiSurface, MuiTextarea } from '@/components/MuiUI';
 import { useEffect, useMemo, useRef, useState } from "react";
 import { saveSkillProgress } from "@/lib/firestore";
 import { skillMetrics } from "@/lib/performance";
@@ -40,16 +42,16 @@ export default function SkillRow({ uid, skill, saved, settings }) {
   }
 
   return (
-    <div className="skill-row-card">
+    <MuiSurface className="skill-row-card">
       <div className="skill-row-head">
         <div><small>{skill.subject}</small><strong>{skill.name}</strong></div>
-        <div className="skill-result"><span className={`pill ${statusTone(metrics.status)}`}>{metrics.status}</span><strong>{metrics.latest === null ? "—" : `${Math.round(metrics.latest)}%`}</strong></div>
+        <div className="skill-result"><MuiStatus className={`pill ${statusTone(metrics.status)}`}>{metrics.status}</MuiStatus><strong>{metrics.latest === null ? "—" : `${Math.round(metrics.latest)}%`}</strong></div>
       </div>
       <div className="score-inputs">
-        {[1,2,3].map((n) => <label key={n}>Test {n}<input type="number" min="0" max="100" step="any" disabled={saving} inputMode="decimal" value={form[`test${n}`] ?? ""} onChange={(e) => change(`test${n}`, e.target.value)} placeholder="%" /></label>)}
+        {[1,2,3].map((n) => <label key={n}>Test {n}<MuiInput type="number" min="0" max="100" step="any" disabled={saving} inputMode="decimal" value={form[`test${n}`] ?? ""} onChange={(e) => change(`test${n}`, e.target.value)} placeholder="%" /></label>)}
       </div>
-      <textarea disabled={saving} maxLength={2000} aria-label="Skill notes" rows="2" value={form.notes || ""} onChange={(e) => change("notes", e.target.value)} placeholder="Notes / improvement action" />
-      <div className="skill-row-footer"><small>{metrics.trend === null ? `Target ${skill.target}%` : `Target ${skill.target}% · Trend ${pp(metrics.trend)}`}</small><div>{error&&<span className='save-error'>{error}</span>}{savedMsg && <span className="save-ok">Saved</span>} <button onClick={save} disabled={saving||!dirty} className="secondary-btn compact">{saving ? "Saving…" : "Save"}</button></div></div>
-    </div>
+      <MuiTextarea disabled={saving} maxLength={2000} aria-label="Skill notes" rows="2" value={form.notes || ""} onChange={(e) => change("notes", e.target.value)} placeholder="Notes / improvement action" />
+      <div className="skill-row-footer"><small>{metrics.trend === null ? `Target ${skill.target}%` : `Target ${skill.target}% · Trend ${pp(metrics.trend)}`}</small><div>{error&&<span className='save-error'>{error}</span>}{savedMsg && <span className="save-ok">Saved</span>} <MuiAction onClick={save} disabled={saving||!dirty} className="secondary-btn compact">{saving ? "Saving…" : "Save"}</MuiAction></div></div>
+    </MuiSurface>
   );
 }

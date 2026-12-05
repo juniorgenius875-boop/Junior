@@ -1,20 +1,20 @@
+"use client";
+import { Box, Skeleton } from '@mui/material';
 export function CardSkeleton({ className = "" }) {
-  return <div className={`skeleton-card ${className}`.trim()} aria-hidden="true"><span className="skeleton-line wide"/><span className="skeleton-line medium"/><span className="skeleton-line short"/></div>;
+  return <Box className={`skeleton-card ${className}`.trim()} aria-hidden="true"><Skeleton variant="rounded" width="85%" height={14}/><Skeleton width="55%" height={28}/><Skeleton width="40%" height={14}/></Box>;
 }
-
 export function PageSkeleton({ cards = 6 }) {
-  return <div className="app-loading-shell" aria-label="Loading page">
+  return <Box className="app-loading-shell" aria-label="Loading page" role="status">
     <div className="loading-sidebar" />
     <main className="loading-main">
-      <div className="loading-topbar"><span className="skeleton-line title"/><span className="skeleton-avatar"/></div>
+      <div className="loading-topbar"><Skeleton width={150} height={24}/><Skeleton variant="circular" width={32} height={32}/></div>
       <div className="loading-content">
-        <div className="skeleton-hero" />
+        <Skeleton variant="rounded" height={110}/>
         <div className="skeleton-grid">{Array.from({ length: cards }, (_, i) => <CardSkeleton key={i}/>)}</div>
       </div>
     </main>
-  </div>;
+  </Box>;
 }
-
 export function InlineSkeleton({ rows = 3 }) {
-  return <div className="inline-skeleton" aria-hidden="true">{Array.from({ length: rows }, (_, i) => <span key={i} className={`skeleton-line ${i === rows - 1 ? "medium" : "wide"}`}/>)}</div>;
+  return <Box className="inline-skeleton" aria-hidden="true">{Array.from({ length: rows }, (_, i) => <Skeleton key={i} width={i === rows - 1 ? "65%" : "92%"} height={14}/>)}</Box>;
 }
