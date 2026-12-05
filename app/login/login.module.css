@@ -1,0 +1,68 @@
+/* Scoped authentication screen. No legacy auth-* selectors. */
+.page { min-height: 100dvh; display: grid; place-items: center; padding: 28px 20px; background: var(--crm-page); font-family: var(--crm-font); }
+.layout { width: min(100%, 920px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.intro, .card { min-width: 0; background: var(--crm-card); border: 1px solid var(--crm-border); border-radius: var(--crm-card-radius); padding: 28px; box-shadow: var(--crm-card-shadow); }
+.intro { background: var(--crm-sidebar); display: flex; flex-direction: column; gap: 26px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mark { display: grid; place-items: center; flex: 0 0 40px; height: 40px; color: white; background: var(--crm-primary-dark); border-radius: var(--crm-control-radius); }
+.brand strong, .brand small { display: block; line-height: 1.4; }
+.brand strong { color: var(--crm-heading); font-size: 17px; font-weight: 600; }
+.brand small { color: var(--crm-muted); font-size: 12px; }
+.introContent h1 { margin: 0 0 10px; font-size: 26px; font-weight: 600; line-height: 1.25; color: var(--crm-heading); letter-spacing: 0; }
+.introContent p, .heading p { color: var(--crm-muted); margin: 0; font-size: 14px; line-height: 1.5; }
+.features { display: grid; gap: 9px; }
+.feature { display: flex; gap: 12px; align-items: center; min-width: 0; padding: 12px; background: var(--crm-card); border: 1px solid var(--crm-border); border-radius: var(--crm-card-radius); }
+.featureIcon { display: grid; place-items: center; background: var(--crm-primary-soft); color: var(--crm-primary-ink); border-radius: var(--crm-control-radius); flex: 0 0 36px; height: 36px; }
+.feature strong, .feature small { display: block; line-height: 1.4; }
+.feature strong { font-size: 14px; font-weight: 600; color: var(--crm-heading); }
+.feature small { font-size: 12px; margin-top: 3px; color: var(--crm-muted); }
+.card { align-self: center; display: grid; gap: 20px; }
+.mobileBrand { display: none; }
+.heading h2 { font-size: 22px; font-weight: 600; margin: 0 0 6px; line-height: 1.3; color: var(--crm-heading); letter-spacing: 0; }
+.modeSwitch { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; padding: 4px; background: var(--crm-page); border: 1px solid var(--crm-border); border-radius: var(--crm-control-radius); }
+.modeSwitch button { min-height: 42px; padding: 8px; border: 1px solid transparent; border-radius: var(--crm-control-radius); background: transparent; font-size: 14px; font-weight: 500; color: var(--crm-muted); }
+.modeSwitch button[aria-pressed="true"] { color: var(--crm-primary-ink); background: var(--crm-card); border-color: var(--crm-border); box-shadow: var(--crm-card-shadow); }
+.form { display: grid; gap: 14px; }
+.form label, .passwordField { display: grid; gap: 6px; min-width: 0; }
+.form label { font-size: 13px; font-weight: 500; color: var(--crm-text); }
+.form input:not([type=checkbox]):not([type=radio]), .form select { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; font-size: 14px; border-radius: var(--crm-control-radius); }
+.passwordRow { display: flex; min-width: 0; gap: 6px; }
+.passwordRow input { flex: 1 1 0; }
+.showPassword { flex: 0 0 60px; min-height: 44px; font-size: 12px; border: 1px solid var(--crm-border); border-radius: var(--crm-control-radius); background: var(--crm-card); color: var(--crm-primary-ink); }
+.submit { min-height: 44px; padding: 10px 14px; border: 1px solid transparent; border-radius: var(--crm-control-radius); background: var(--crm-primary-dark); color: white; font-size: 14px; font-weight: 500; }
+.submit:hover:not(:disabled) { background: var(--crm-primary-ink); }
+.footer { display: flex; justify-content: center; align-items: center; gap: 4px 8px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--crm-border); font-size: 13px; color: var(--crm-muted); }
+.link { background: none; border: 0; padding: 8px 2px; font-size: 13px; font-weight: 600; color: var(--crm-primary-ink); text-decoration: underline; text-underline-offset: 3px; }
+.error, .notice { padding: 12px; font-size: 13px; line-height: 1.5; border: 1px solid var(--crm-border); border-radius: var(--crm-control-radius); overflow-wrap: anywhere; }
+.error { color: var(--crm-danger-ink); background: var(--crm-danger-soft); border-color: var(--crm-danger); }
+.notice { color: var(--crm-muted); background: var(--crm-page); }
+.notice .link { display: block; }
+@media (max-width: 760px) { .page { padding: 16px 12px; } .layout { max-width: 440px; grid-template-columns: minmax(0,1fr); } .intro { display: none; } .card { padding: 22px; gap: 18px; } .mobileBrand { display: flex; padding-bottom: 16px; border-bottom: 1px solid var(--crm-border); } .footer .link, .modeSwitch button { min-height: 44px; } }
+@media (max-width: 360px) { .card { padding: 16px; } .heading h2 { font-size: 20px; } }
+/* Child-friendly entry, without changing registration policy or form handlers. */
+.page[data-learning-theme] {background:#f9f6ff; padding:28px 18px;}
+.page[data-learning-theme] .layout {width:min(100%,990px);gap:24px;align-items:center}
+.page[data-learning-theme] .intro {background:#eee7ff;border:1px solid #e1d7f5;padding:30px;gap:25px;}
+.page[data-learning-theme] .introContent h1 {font-size:clamp(29px,3.8vw,39px);font-weight:700;line-height:1.17;max-width:15ch}
+.page[data-learning-theme] .introContent p,.page[data-learning-theme] .heading p {font-size:15px;line-height:1.55}
+.page[data-learning-theme] .brand strong {font-size:19px;font-weight:700}
+.page[data-learning-theme] .mark {flex-basis:46px;height:46px;border-radius:15px}
+.page[data-learning-theme] .features {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.page[data-learning-theme] .feature {align-items:flex-start;flex-direction:column;padding:14px;border-color:transparent;gap:9px}
+.page[data-learning-theme] .feature:nth-child(1) {background:#fff1ce}
+.page[data-learning-theme] .feature:nth-child(2) {background:#e1f6ec}
+.page[data-learning-theme] .feature:nth-child(3) {background:#e5f5fc}
+.page[data-learning-theme] .feature:nth-child(4) {background:#fce7f1}
+.page[data-learning-theme] .featureIcon {flex:0 0 auto;width:38px;height:38px;background:#fff;color:var(--crm-primary-ink)}
+.page[data-learning-theme] .feature strong {font-size:15px;font-weight:700}
+.page[data-learning-theme] .feature small {font-size:13px}
+.page[data-learning-theme] .card {padding:30px;gap:19px}
+.page[data-learning-theme] .heading h2 {font-size:28px;font-weight:700}
+.page[data-learning-theme] .modeSwitch button {min-height:44px;font-weight:700}
+.page[data-learning-theme] .form label {font-size:14px;font-weight:600}
+.page[data-learning-theme] .form input:not([type=checkbox]):not([type=radio]),.page[data-learning-theme] .form select {min-height:48px;font-size:16px}
+.page[data-learning-theme] .showPassword {min-height:48px;font-size:13px;font-weight:700}
+.page[data-learning-theme] .submit {min-height:48px;font-size:16px;font-weight:700}
+.page[data-learning-theme] .footer,.page[data-learning-theme] .link {font-size:14px}
+@media(max-width:760px){.page[data-learning-theme]{padding:14px 10px}.page[data-learning-theme] .layout{max-width:460px}.page[data-learning-theme] .card{padding:22px}.page[data-learning-theme] .heading h2{font-size:26px}}
+@media(max-width:360px){.page[data-learning-theme] .card{padding:16px}}

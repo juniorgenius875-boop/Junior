@@ -1,0 +1,2724 @@
+[
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-1-mathematics-01",
+            "title": "Counting and numbers",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-mathematics-02",
+            "title": "Addition and subtraction",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-mathematics-03",
+            "title": "Shapes and patterns",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-mathematics-04",
+            "title": "Measurement",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-1-english-01",
+            "title": "Letters and sounds",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-english-02",
+            "title": "Simple words",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-english-03",
+            "title": "Reading short sentences",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-english-04",
+            "title": "Speaking and writing",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "evs": {
+        "name": "Environmental Studies",
+        "short": "EVS",
+        "slug": "evs",
+        "chapters": [
+          {
+            "id": "class-1-evs-01",
+            "title": "My family and home",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-evs-02",
+            "title": "Plants and animals",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-evs-03",
+            "title": "Health and hygiene",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-1-evs-04",
+            "title": "Our surroundings",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "evs"
+    ],
+    "skills": [
+      {
+        "id": "class-1-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Counting and numbers",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Addition and subtraction",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Shapes and patterns",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Measurement",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-english-1",
+        "subject": "English",
+        "name": "Letters and sounds",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-english-2",
+        "subject": "English",
+        "name": "Simple words",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-english-3",
+        "subject": "English",
+        "name": "Reading short sentences",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-english-4",
+        "subject": "English",
+        "name": "Speaking and writing",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-evs-1",
+        "subject": "Environmental Studies",
+        "name": "My family and home",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-evs-2",
+        "subject": "Environmental Studies",
+        "name": "Plants and animals",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-evs-3",
+        "subject": "Environmental Studies",
+        "name": "Health and hygiene",
+        "target": 90
+      },
+      {
+        "id": "class-1-skill-evs-4",
+        "subject": "Environmental Studies",
+        "name": "Our surroundings",
+        "target": 90
+      }
+    ],
+    "grade": "1",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-2-mathematics-01",
+            "title": "Place value",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-mathematics-02",
+            "title": "Addition and subtraction",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-mathematics-03",
+            "title": "Early multiplication",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-mathematics-04",
+            "title": "Money and time",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-2-english-01",
+            "title": "Reading short stories",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-english-02",
+            "title": "Vocabulary",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-english-03",
+            "title": "Simple grammar",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-english-04",
+            "title": "Sentence writing",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "evs": {
+        "name": "Environmental Studies",
+        "short": "EVS",
+        "slug": "evs",
+        "chapters": [
+          {
+            "id": "class-2-evs-01",
+            "title": "Food and water",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-evs-02",
+            "title": "Animals and habitats",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-evs-03",
+            "title": "Our neighbourhood",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-2-evs-04",
+            "title": "Safety and hygiene",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "evs"
+    ],
+    "skills": [
+      {
+        "id": "class-2-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Place value",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Addition and subtraction",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Early multiplication",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Money and time",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-english-1",
+        "subject": "English",
+        "name": "Reading short stories",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-english-2",
+        "subject": "English",
+        "name": "Vocabulary",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-english-3",
+        "subject": "English",
+        "name": "Simple grammar",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-english-4",
+        "subject": "English",
+        "name": "Sentence writing",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-evs-1",
+        "subject": "Environmental Studies",
+        "name": "Food and water",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-evs-2",
+        "subject": "Environmental Studies",
+        "name": "Animals and habitats",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-evs-3",
+        "subject": "Environmental Studies",
+        "name": "Our neighbourhood",
+        "target": 90
+      },
+      {
+        "id": "class-2-skill-evs-4",
+        "subject": "Environmental Studies",
+        "name": "Safety and hygiene",
+        "target": 90
+      }
+    ],
+    "grade": "2",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-3-mathematics-01",
+            "title": "Numbers and operations",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-mathematics-02",
+            "title": "Multiplication and division",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-mathematics-03",
+            "title": "Fractions",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-mathematics-04",
+            "title": "Measurement and shapes",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-3-english-01",
+            "title": "Reading comprehension",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-english-02",
+            "title": "Nouns and verbs",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-english-03",
+            "title": "Vocabulary",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-english-04",
+            "title": "Paragraph writing",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "evs": {
+        "name": "Environmental Studies",
+        "short": "EVS",
+        "slug": "evs",
+        "chapters": [
+          {
+            "id": "class-3-evs-01",
+            "title": "Plants and animals",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-evs-02",
+            "title": "Water and weather",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-evs-03",
+            "title": "Community and transport",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-3-evs-04",
+            "title": "Health and environment",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "evs"
+    ],
+    "skills": [
+      {
+        "id": "class-3-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Numbers and operations",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Multiplication and division",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Fractions",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Measurement and shapes",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-english-1",
+        "subject": "English",
+        "name": "Reading comprehension",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-english-2",
+        "subject": "English",
+        "name": "Nouns and verbs",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-english-3",
+        "subject": "English",
+        "name": "Vocabulary",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-english-4",
+        "subject": "English",
+        "name": "Paragraph writing",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-evs-1",
+        "subject": "Environmental Studies",
+        "name": "Plants and animals",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-evs-2",
+        "subject": "Environmental Studies",
+        "name": "Water and weather",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-evs-3",
+        "subject": "Environmental Studies",
+        "name": "Community and transport",
+        "target": 90
+      },
+      {
+        "id": "class-3-skill-evs-4",
+        "subject": "Environmental Studies",
+        "name": "Health and environment",
+        "target": 90
+      }
+    ],
+    "grade": "3",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-4-mathematics-01",
+            "title": "Large numbers",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-mathematics-02",
+            "title": "Multiplication and division",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-mathematics-03",
+            "title": "Fractions and decimals",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-mathematics-04",
+            "title": "Geometry and measurement",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-4-english-01",
+            "title": "Reading comprehension",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-english-02",
+            "title": "Grammar and punctuation",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-english-03",
+            "title": "Vocabulary",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-english-04",
+            "title": "Creative writing",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "evs": {
+        "name": "Environmental Studies",
+        "short": "EVS",
+        "slug": "evs",
+        "chapters": [
+          {
+            "id": "class-4-evs-01",
+            "title": "Living things",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-evs-02",
+            "title": "Food and digestion",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-evs-03",
+            "title": "Natural resources",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-4-evs-04",
+            "title": "Maps and communities",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "evs"
+    ],
+    "skills": [
+      {
+        "id": "class-4-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Large numbers",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Multiplication and division",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Fractions and decimals",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Geometry and measurement",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-english-1",
+        "subject": "English",
+        "name": "Reading comprehension",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-english-2",
+        "subject": "English",
+        "name": "Grammar and punctuation",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-english-3",
+        "subject": "English",
+        "name": "Vocabulary",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-english-4",
+        "subject": "English",
+        "name": "Creative writing",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-evs-1",
+        "subject": "Environmental Studies",
+        "name": "Living things",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-evs-2",
+        "subject": "Environmental Studies",
+        "name": "Food and digestion",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-evs-3",
+        "subject": "Environmental Studies",
+        "name": "Natural resources",
+        "target": 90
+      },
+      {
+        "id": "class-4-skill-evs-4",
+        "subject": "Environmental Studies",
+        "name": "Maps and communities",
+        "target": 90
+      }
+    ],
+    "grade": "4",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-5-mathematics-01",
+            "title": "Number operations",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-mathematics-02",
+            "title": "Fractions and decimals",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-mathematics-03",
+            "title": "Perimeter and area",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-mathematics-04",
+            "title": "Data handling",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-5-english-01",
+            "title": "Reading comprehension",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-english-02",
+            "title": "Grammar",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-english-03",
+            "title": "Vocabulary",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-english-04",
+            "title": "Letter and story writing",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "evs": {
+        "name": "Environmental Studies",
+        "short": "EVS",
+        "slug": "evs",
+        "chapters": [
+          {
+            "id": "class-5-evs-01",
+            "title": "Human body and health",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-evs-02",
+            "title": "Plants and ecosystems",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-evs-03",
+            "title": "Earth and resources",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-5-evs-04",
+            "title": "Community and citizenship",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "evs"
+    ],
+    "skills": [
+      {
+        "id": "class-5-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Number operations",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Fractions and decimals",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Perimeter and area",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Data handling",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-english-1",
+        "subject": "English",
+        "name": "Reading comprehension",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-english-2",
+        "subject": "English",
+        "name": "Grammar",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-english-3",
+        "subject": "English",
+        "name": "Vocabulary",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-english-4",
+        "subject": "English",
+        "name": "Letter and story writing",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-evs-1",
+        "subject": "Environmental Studies",
+        "name": "Human body and health",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-evs-2",
+        "subject": "Environmental Studies",
+        "name": "Plants and ecosystems",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-evs-3",
+        "subject": "Environmental Studies",
+        "name": "Earth and resources",
+        "target": 90
+      },
+      {
+        "id": "class-5-skill-evs-4",
+        "subject": "Environmental Studies",
+        "name": "Community and citizenship",
+        "target": 90
+      }
+    ],
+    "grade": "5",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-6-mathematics-01",
+            "title": "Numbers and patterns",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-mathematics-02",
+            "title": "Whole numbers and integers",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-mathematics-03",
+            "title": "Fractions and decimals",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-mathematics-04",
+            "title": "Basic geometry and data",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-6-english-01",
+            "title": "Reading comprehension",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-english-02",
+            "title": "Grammar",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-english-03",
+            "title": "Vocabulary",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-english-04",
+            "title": "Writing skills",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "science": {
+        "name": "Science",
+        "short": "Science",
+        "slug": "science",
+        "chapters": [
+          {
+            "id": "class-6-science-01",
+            "title": "Living organisms",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-science-02",
+            "title": "Materials and separation",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-science-03",
+            "title": "Motion and measurement",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-science-04",
+            "title": "Light and electricity",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "social-studies": {
+        "name": "Social Studies",
+        "short": "SST",
+        "slug": "social-studies",
+        "chapters": [
+          {
+            "id": "class-6-social-studies-01",
+            "title": "Early societies",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-social-studies-02",
+            "title": "Earth and maps",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-social-studies-03",
+            "title": "Community and governance",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-6-social-studies-04",
+            "title": "Diversity and culture",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "science",
+      "social-studies"
+    ],
+    "skills": [
+      {
+        "id": "class-6-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Numbers and patterns",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Whole numbers and integers",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Fractions and decimals",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Basic geometry and data",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-english-1",
+        "subject": "English",
+        "name": "Reading comprehension",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-english-2",
+        "subject": "English",
+        "name": "Grammar",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-english-3",
+        "subject": "English",
+        "name": "Vocabulary",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-english-4",
+        "subject": "English",
+        "name": "Writing skills",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-science-1",
+        "subject": "Science",
+        "name": "Living organisms",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-science-2",
+        "subject": "Science",
+        "name": "Materials and separation",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-science-3",
+        "subject": "Science",
+        "name": "Motion and measurement",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-science-4",
+        "subject": "Science",
+        "name": "Light and electricity",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-social-studies-1",
+        "subject": "Social Studies",
+        "name": "Early societies",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-social-studies-2",
+        "subject": "Social Studies",
+        "name": "Earth and maps",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-social-studies-3",
+        "subject": "Social Studies",
+        "name": "Community and governance",
+        "target": 90
+      },
+      {
+        "id": "class-6-skill-social-studies-4",
+        "subject": "Social Studies",
+        "name": "Diversity and culture",
+        "target": 90
+      }
+    ],
+    "grade": "6",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-7-mathematics-01",
+            "title": "Integers and rational numbers",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-mathematics-02",
+            "title": "Fractions and decimals",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-mathematics-03",
+            "title": "Algebra and equations",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-mathematics-04",
+            "title": "Geometry and data",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-7-english-01",
+            "title": "Reading comprehension",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-english-02",
+            "title": "Grammar",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-english-03",
+            "title": "Literary texts",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-english-04",
+            "title": "Writing skills",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "science": {
+        "name": "Science",
+        "short": "Science",
+        "slug": "science",
+        "chapters": [
+          {
+            "id": "class-7-science-01",
+            "title": "Nutrition and respiration",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-science-02",
+            "title": "Heat and matter",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-science-03",
+            "title": "Motion and time",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-science-04",
+            "title": "Light and electricity",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "social-studies": {
+        "name": "Social Studies",
+        "short": "SST",
+        "slug": "social-studies",
+        "chapters": [
+          {
+            "id": "class-7-social-studies-01",
+            "title": "Medieval history",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-social-studies-02",
+            "title": "Environment and resources",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-social-studies-03",
+            "title": "Government and equality",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-7-social-studies-04",
+            "title": "Markets and society",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "science",
+      "social-studies"
+    ],
+    "skills": [
+      {
+        "id": "class-7-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Integers and rational numbers",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Fractions and decimals",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Algebra and equations",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Geometry and data",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-english-1",
+        "subject": "English",
+        "name": "Reading comprehension",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-english-2",
+        "subject": "English",
+        "name": "Grammar",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-english-3",
+        "subject": "English",
+        "name": "Literary texts",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-english-4",
+        "subject": "English",
+        "name": "Writing skills",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-science-1",
+        "subject": "Science",
+        "name": "Nutrition and respiration",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-science-2",
+        "subject": "Science",
+        "name": "Heat and matter",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-science-3",
+        "subject": "Science",
+        "name": "Motion and time",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-science-4",
+        "subject": "Science",
+        "name": "Light and electricity",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-social-studies-1",
+        "subject": "Social Studies",
+        "name": "Medieval history",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-social-studies-2",
+        "subject": "Social Studies",
+        "name": "Environment and resources",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-social-studies-3",
+        "subject": "Social Studies",
+        "name": "Government and equality",
+        "target": 90
+      },
+      {
+        "id": "class-7-skill-social-studies-4",
+        "subject": "Social Studies",
+        "name": "Markets and society",
+        "target": 90
+      }
+    ],
+    "grade": "7",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-8-mathematics-01",
+            "title": "Rational numbers",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-mathematics-02",
+            "title": "Linear equations",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-mathematics-03",
+            "title": "Exponents and algebra",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-mathematics-04",
+            "title": "Mensuration and data",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-8-english-01",
+            "title": "Reading comprehension",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-english-02",
+            "title": "Grammar",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-english-03",
+            "title": "Literary texts",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-english-04",
+            "title": "Formal and creative writing",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "science": {
+        "name": "Science",
+        "short": "Science",
+        "slug": "science",
+        "chapters": [
+          {
+            "id": "class-8-science-01",
+            "title": "Cells and reproduction",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-science-02",
+            "title": "Materials and combustion",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-science-03",
+            "title": "Force and pressure",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-science-04",
+            "title": "Sound and light",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "social-studies": {
+        "name": "Social Studies",
+        "short": "SST",
+        "slug": "social-studies",
+        "chapters": [
+          {
+            "id": "class-8-social-studies-01",
+            "title": "Modern history",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-social-studies-02",
+            "title": "Resources and agriculture",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-social-studies-03",
+            "title": "Constitution and rights",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-8-social-studies-04",
+            "title": "Public institutions",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "science",
+      "social-studies"
+    ],
+    "skills": [
+      {
+        "id": "class-8-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Rational numbers",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Linear equations",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Exponents and algebra",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Mensuration and data",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-english-1",
+        "subject": "English",
+        "name": "Reading comprehension",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-english-2",
+        "subject": "English",
+        "name": "Grammar",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-english-3",
+        "subject": "English",
+        "name": "Literary texts",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-english-4",
+        "subject": "English",
+        "name": "Formal and creative writing",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-science-1",
+        "subject": "Science",
+        "name": "Cells and reproduction",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-science-2",
+        "subject": "Science",
+        "name": "Materials and combustion",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-science-3",
+        "subject": "Science",
+        "name": "Force and pressure",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-science-4",
+        "subject": "Science",
+        "name": "Sound and light",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-social-studies-1",
+        "subject": "Social Studies",
+        "name": "Modern history",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-social-studies-2",
+        "subject": "Social Studies",
+        "name": "Resources and agriculture",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-social-studies-3",
+        "subject": "Social Studies",
+        "name": "Constitution and rights",
+        "target": 90
+      },
+      {
+        "id": "class-8-skill-social-studies-4",
+        "subject": "Social Studies",
+        "name": "Public institutions",
+        "target": 90
+      }
+    ],
+    "grade": "8",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Math",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "class-9-mathematics-01",
+            "title": "Number systems",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-mathematics-02",
+            "title": "Polynomials and linear equations",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-mathematics-03",
+            "title": "Coordinate geometry",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-mathematics-04",
+            "title": "Geometry and statistics",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "class-9-english-01",
+            "title": "Reading comprehension",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-english-02",
+            "title": "Grammar",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-english-03",
+            "title": "Literature",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-english-04",
+            "title": "Writing skills",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "science": {
+        "name": "Science",
+        "short": "Science",
+        "slug": "science",
+        "chapters": [
+          {
+            "id": "class-9-science-01",
+            "title": "Matter and atoms",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-science-02",
+            "title": "Cells and tissues",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-science-03",
+            "title": "Motion and forces",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-science-04",
+            "title": "Energy and sound",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "social-studies": {
+        "name": "Social Studies",
+        "short": "SST",
+        "slug": "social-studies",
+        "chapters": [
+          {
+            "id": "class-9-social-studies-01",
+            "title": "Modern world history",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-social-studies-02",
+            "title": "Physical geography",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-social-studies-03",
+            "title": "Democracy and institutions",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "class-9-social-studies-04",
+            "title": "Economics and livelihoods",
+            "section": "Starter learning topics",
+            "group": "",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "english",
+      "science",
+      "social-studies"
+    ],
+    "skills": [
+      {
+        "id": "class-9-skill-mathematics-1",
+        "subject": "Mathematics",
+        "name": "Number systems",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-mathematics-2",
+        "subject": "Mathematics",
+        "name": "Polynomials and linear equations",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-mathematics-3",
+        "subject": "Mathematics",
+        "name": "Coordinate geometry",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-mathematics-4",
+        "subject": "Mathematics",
+        "name": "Geometry and statistics",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-english-1",
+        "subject": "English",
+        "name": "Reading comprehension",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-english-2",
+        "subject": "English",
+        "name": "Grammar",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-english-3",
+        "subject": "English",
+        "name": "Literature",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-english-4",
+        "subject": "English",
+        "name": "Writing skills",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-science-1",
+        "subject": "Science",
+        "name": "Matter and atoms",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-science-2",
+        "subject": "Science",
+        "name": "Cells and tissues",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-science-3",
+        "subject": "Science",
+        "name": "Motion and forces",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-science-4",
+        "subject": "Science",
+        "name": "Energy and sound",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-social-studies-1",
+        "subject": "Social Studies",
+        "name": "Modern world history",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-social-studies-2",
+        "subject": "Social Studies",
+        "name": "Physical geography",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-social-studies-3",
+        "subject": "Social Studies",
+        "name": "Democracy and institutions",
+        "target": 90
+      },
+      {
+        "id": "class-9-skill-social-studies-4",
+        "subject": "Social Studies",
+        "name": "Economics and livelihoods",
+        "target": 90
+      }
+    ],
+    "grade": "9",
+    "provisional": true
+  },
+  {
+    "subjects": {
+      "social-studies": {
+        "name": "Social Studies",
+        "short": "SST",
+        "icon": "🌍",
+        "slug": "social-studies",
+        "chapters": [
+          {
+            "id": "social-studies-01-1-the-rise-of-nationalism-in-europe",
+            "title": "1. The Rise of Nationalism in Europe",
+            "section": "History — India and the Contemporary World–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-02-2-nationalism-in-india",
+            "title": "2. Nationalism in India",
+            "section": "History — India and the Contemporary World–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-03-3-the-making-of-a-global-world",
+            "title": "3. The Making of a Global World",
+            "section": "History — India and the Contemporary World–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-04-4-the-age-of-industrialisation",
+            "title": "4. The Age of Industrialisation",
+            "section": "History — India and the Contemporary World–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-05-5-print-culture-and-the-modern-world",
+            "title": "5. Print Culture and the Modern World",
+            "section": "History — India and the Contemporary World–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-06-1-resources-and-development",
+            "title": "1. Resources and Development",
+            "section": "Geography — Contemporary India–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-07-2-forest-and-wildlife-resources",
+            "title": "2. Forest and Wildlife Resources",
+            "section": "Geography — Contemporary India–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-08-3-water-resources",
+            "title": "3. Water Resources",
+            "section": "Geography — Contemporary India–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-09-4-agriculture",
+            "title": "4. Agriculture",
+            "section": "Geography — Contemporary India–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-10-5-minerals-and-energy-resources",
+            "title": "5. Minerals and Energy Resources",
+            "section": "Geography — Contemporary India–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-11-6-manufacturing-industries",
+            "title": "6. Manufacturing Industries",
+            "section": "Geography — Contemporary India–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-12-7-lifelines-of-national-economy",
+            "title": "7. Lifelines of National Economy",
+            "section": "Geography — Contemporary India–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-13-1-power-sharing",
+            "title": "1. Power Sharing",
+            "section": "Political Science — Democratic Politics–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-14-2-federalism",
+            "title": "2. Federalism",
+            "section": "Political Science — Democratic Politics–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-15-3-gender-religion-and-caste",
+            "title": "3. Gender, Religion and Caste",
+            "section": "Political Science — Democratic Politics–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-16-4-political-parties",
+            "title": "4. Political Parties",
+            "section": "Political Science — Democratic Politics–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-17-5-outcomes-of-democracy",
+            "title": "5. Outcomes of Democracy",
+            "section": "Political Science — Democratic Politics–II",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-18-1-development",
+            "title": "1. Development",
+            "section": "Economics — Understanding Economic Development",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-19-2-sectors-of-the-indian-economy",
+            "title": "2. Sectors of the Indian Economy",
+            "section": "Economics — Understanding Economic Development",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-20-3-money-and-credit",
+            "title": "3. Money and Credit",
+            "section": "Economics — Understanding Economic Development",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "social-studies-21-4-globalisation-and-the-indian-economy",
+            "title": "4. Globalisation and the Indian Economy",
+            "section": "Economics — Understanding Economic Development",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "science": {
+        "name": "Science",
+        "short": "Science",
+        "icon": "⚗",
+        "slug": "science",
+        "chapters": [
+          {
+            "id": "science-01-1-chemical-reactions-and-equations",
+            "title": "1. Chemical Reactions and Equations",
+            "section": "Chemistry",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-02-2-acids-bases-and-salts",
+            "title": "2. Acids, Bases and Salts",
+            "section": "Chemistry",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-03-3-metals-and-non-metals",
+            "title": "3. Metals and Non-metals",
+            "section": "Chemistry",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-04-4-carbon-and-its-compounds",
+            "title": "4. Carbon and its Compounds",
+            "section": "Chemistry",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-05-5-life-processes",
+            "title": "5. Life Processes",
+            "section": "Biology",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-06-6-control-and-coordination",
+            "title": "6. Control and Coordination",
+            "section": "Biology",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-07-7-how-do-organisms-reproduce",
+            "title": "7. How do Organisms Reproduce?",
+            "section": "Biology",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-08-8-heredity",
+            "title": "8. Heredity",
+            "section": "Biology",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-09-9-light-reflection-and-refraction",
+            "title": "9. Light – Reflection and Refraction",
+            "section": "Physics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-10-10-the-human-eye-and-the-colourful-world",
+            "title": "10. The Human Eye and the Colourful World",
+            "section": "Physics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-11-11-electricity",
+            "title": "11. Electricity",
+            "section": "Physics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-12-12-magnetic-effects-of-electric-current",
+            "title": "12. Magnetic Effects of Electric Current",
+            "section": "Physics",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "science-13-13-our-environment",
+            "title": "13. Our Environment",
+            "section": "Environment",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "mathematics": {
+        "name": "Mathematics",
+        "short": "Maths",
+        "icon": "∑",
+        "slug": "mathematics",
+        "chapters": [
+          {
+            "id": "mathematics-01-real-numbers",
+            "title": "Real Numbers",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-02-polynomials",
+            "title": "Polynomials",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-03-pair-of-linear-equations-in-two-variables",
+            "title": "Pair of Linear Equations in Two Variables",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-04-quadratic-equations",
+            "title": "Quadratic Equations",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-05-arithmetic-progressions",
+            "title": "Arithmetic Progressions",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-06-triangles",
+            "title": "Triangles",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-07-coordinate-geometry",
+            "title": "Coordinate Geometry",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-08-introduction-to-trigonometry",
+            "title": "Introduction to Trigonometry",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-09-some-applications-of-trigonometry",
+            "title": "Some Applications of Trigonometry",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-10-circles",
+            "title": "Circles",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-11-areas-related-to-circles",
+            "title": "Areas Related to Circles",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-12-surface-areas-and-volumes",
+            "title": "Surface Areas and Volumes",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-13-statistics",
+            "title": "Statistics",
+            "section": "",
+            "group": "",
+            "target": 90
+          },
+          {
+            "id": "mathematics-14-probability",
+            "title": "Probability",
+            "section": "",
+            "group": "",
+            "target": 90
+          }
+        ]
+      },
+      "english": {
+        "name": "English",
+        "short": "English",
+        "icon": "A",
+        "slug": "english",
+        "chapters": [
+          {
+            "id": "english-01-1-a-letter-to-god",
+            "title": "1. A Letter to God",
+            "section": "Prose",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-02-2-nelson-mandela-long-walk-to-freedom",
+            "title": "2. Nelson Mandela – Long Walk to Freedom",
+            "section": "Prose",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-03-his-first-flight",
+            "title": "His First Flight",
+            "section": "3. Two Stories about Flying",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-04-the-black-aeroplane",
+            "title": "The Black Aeroplane",
+            "section": "3. Two Stories about Flying",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-05-4-from-the-diary-of-anne-frank",
+            "title": "4. From the Diary of Anne Frank",
+            "section": "3. Two Stories about Flying",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-06-a-baker-from-goa",
+            "title": "A Baker from Goa",
+            "section": "5. Glimpses of India",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-07-coorg",
+            "title": "Coorg",
+            "section": "5. Glimpses of India",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-08-tea-from-assam",
+            "title": "Tea from Assam",
+            "section": "5. Glimpses of India",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-09-6-mijbil-the-otter",
+            "title": "6. Mijbil the Otter",
+            "section": "5. Glimpses of India",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-10-7-madam-rides-the-bus",
+            "title": "7. Madam Rides the Bus",
+            "section": "5. Glimpses of India",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-11-8-the-sermon-at-benares",
+            "title": "8. The Sermon at Benares",
+            "section": "5. Glimpses of India",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-12-9-the-proposal",
+            "title": "9. The Proposal",
+            "section": "5. Glimpses of India",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-13-1-dust-of-snow",
+            "title": "1. Dust of Snow",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-14-2-fire-and-ice",
+            "title": "2. Fire and Ice",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-15-3-a-tiger-in-the-zoo",
+            "title": "3. A Tiger in the Zoo",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-16-4-how-to-tell-wild-animals",
+            "title": "4. How to Tell Wild Animals",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-17-5-the-ball-poem",
+            "title": "5. The Ball Poem",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-18-6-amanda",
+            "title": "6. Amanda!",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-19-7-the-trees",
+            "title": "7. The Trees",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-20-8-fog",
+            "title": "8. Fog",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-21-9-the-tale-of-custard-the-dragon",
+            "title": "9. The Tale of Custard the Dragon",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-22-10-for-anne-gregory",
+            "title": "10. For Anne Gregory",
+            "section": "Poems",
+            "group": "📘 Book 1 — First Flight",
+            "target": 90
+          },
+          {
+            "id": "english-23-1-a-triumph-of-surgery",
+            "title": "1. A Triumph of Surgery",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-24-2-the-thiefs-story",
+            "title": "2. The Thief’s Story",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-25-3-the-midnight-visitor",
+            "title": "3. The Midnight Visitor",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-26-4-a-question-of-trust",
+            "title": "4. A Question of Trust",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-27-5-footprints-without-feet",
+            "title": "5. Footprints Without Feet",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-28-6-the-making-of-a-scientist",
+            "title": "6. The Making of a Scientist",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-29-7-the-necklace",
+            "title": "7. The Necklace",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-30-8-bholi",
+            "title": "8. Bholi",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-31-9-the-book-that-saved-the-earth",
+            "title": "9. The Book That Saved the Earth",
+            "section": "Poems",
+            "group": "📙 Book 2 — Footprints Without Feet",
+            "target": 90
+          },
+          {
+            "id": "english-32-unseen-reading-discursive-passage",
+            "title": "Unseen Reading — Discursive Passage",
+            "section": "Reading, Grammar & Writing",
+            "group": "Recommended Language Skills Tracking",
+            "target": 90
+          },
+          {
+            "id": "english-33-unseen-reading-case-based-passage",
+            "title": "Unseen Reading — Case-based Passage",
+            "section": "Reading, Grammar & Writing",
+            "group": "Recommended Language Skills Tracking",
+            "target": 90
+          },
+          {
+            "id": "english-34-grammar-practice",
+            "title": "Grammar Practice",
+            "section": "Reading, Grammar & Writing",
+            "group": "Recommended Language Skills Tracking",
+            "target": 90
+          },
+          {
+            "id": "english-35-formal-writing-practice",
+            "title": "Formal Writing Practice",
+            "section": "Reading, Grammar & Writing",
+            "group": "Recommended Language Skills Tracking",
+            "target": 90
+          },
+          {
+            "id": "english-36-analytical-paragraph-practice",
+            "title": "Analytical Paragraph Practice",
+            "section": "Reading, Grammar & Writing",
+            "group": "Recommended Language Skills Tracking",
+            "target": 90
+          }
+        ]
+      }
+    },
+    "order": [
+      "mathematics",
+      "science",
+      "social-studies",
+      "english"
+    ],
+    "skills": [
+      {
+        "id": "skill-01-mathematics-concept-clarity",
+        "subject": "Mathematics",
+        "name": "Concept clarity",
+        "target": 90
+      },
+      {
+        "id": "skill-02-mathematics-ncert-mastery",
+        "subject": "Mathematics",
+        "name": "NCERT mastery",
+        "target": 90
+      },
+      {
+        "id": "skill-03-mathematics-competency-application-questions",
+        "subject": "Mathematics",
+        "name": "Competency / application questions",
+        "target": 90
+      },
+      {
+        "id": "skill-04-mathematics-pyq-practice",
+        "subject": "Mathematics",
+        "name": "PYQ practice",
+        "target": 90
+      },
+      {
+        "id": "skill-05-mathematics-timed-practice",
+        "subject": "Mathematics",
+        "name": "Timed practice",
+        "target": 90
+      },
+      {
+        "id": "skill-06-mathematics-formula-theorem-recall",
+        "subject": "Mathematics",
+        "name": "Formula / theorem recall",
+        "target": 90
+      },
+      {
+        "id": "skill-07-science-concept-clarity",
+        "subject": "Science",
+        "name": "Concept clarity",
+        "target": 90
+      },
+      {
+        "id": "skill-08-science-numericals",
+        "subject": "Science",
+        "name": "Numericals",
+        "target": 90
+      },
+      {
+        "id": "skill-09-science-diagrams",
+        "subject": "Science",
+        "name": "Diagrams",
+        "target": 90
+      },
+      {
+        "id": "skill-10-science-chemical-equations-reactions",
+        "subject": "Science",
+        "name": "Chemical equations / reactions",
+        "target": 90
+      },
+      {
+        "id": "skill-11-science-application-reasoning",
+        "subject": "Science",
+        "name": "Application / reasoning",
+        "target": 90
+      },
+      {
+        "id": "skill-12-science-practical-understanding",
+        "subject": "Science",
+        "name": "Practical understanding",
+        "target": 90
+      },
+      {
+        "id": "skill-13-social-studies-map-work",
+        "subject": "Social Studies",
+        "name": "Map work",
+        "target": 90
+      },
+      {
+        "id": "skill-14-social-studies-key-terms-facts",
+        "subject": "Social Studies",
+        "name": "Key terms / facts",
+        "target": 90
+      },
+      {
+        "id": "skill-15-social-studies-3-5-mark-answer-writing",
+        "subject": "Social Studies",
+        "name": "3/5-mark answer writing",
+        "target": 90
+      },
+      {
+        "id": "skill-16-social-studies-case-source-based-questions",
+        "subject": "Social Studies",
+        "name": "Case / source-based questions",
+        "target": 90
+      },
+      {
+        "id": "skill-17-social-studies-dates-events",
+        "subject": "Social Studies",
+        "name": "Dates / events",
+        "target": 90
+      },
+      {
+        "id": "skill-18-english-reading-comprehension",
+        "subject": "English",
+        "name": "Reading comprehension",
+        "target": 90
+      },
+      {
+        "id": "skill-19-english-grammar",
+        "subject": "English",
+        "name": "Grammar",
+        "target": 90
+      },
+      {
+        "id": "skill-20-english-writing-skills",
+        "subject": "English",
+        "name": "Writing skills",
+        "target": 90
+      },
+      {
+        "id": "skill-21-english-literature",
+        "subject": "English",
+        "name": "Literature",
+        "target": 90
+      },
+      {
+        "id": "skill-22-english-vocabulary",
+        "subject": "English",
+        "name": "Vocabulary",
+        "target": 90
+      },
+      {
+        "id": "skill-23-english-answer-presentation",
+        "subject": "English",
+        "name": "Answer presentation",
+        "target": 90
+      }
+    ],
+    "grade": "10",
+    "provisional": false
+  }
+]

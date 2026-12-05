@@ -1,5 +1,7 @@
 "use client";
 
+import { formatCivilDate } from "@/lib/uiDate";
+
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import RequireAuth from "@/components/RequireAuth";
@@ -14,27 +16,29 @@ const MockTestForm = dynamic(() => import("@/components/MockTestForm"), { loadin
 
 function MockTestsContent() {
   const { user } = useAuth();
-  const [tests, setTests] = useState([]);
+  const [tests, setTests] = useState(null);
+  const [error,setError]=useState(''),[retry,setRetry]=useState(0),[deleting,setDeleting]=useState(null);
   const [settingsRemote, setSettingsRemote] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const settings = useMemo(() => ({ ...DEFAULT_SETTINGS, ...(settingsRemote || {}) }), [settingsRemote]);
 
   useEffect(() => {
     if (!user?.uid) return;
-    const stop1 = watchMockTests(user.uid, setTests);
+    const stop1 = watchMockTests(user.uid,data=>{setTests(data);setError('');},e=>setError(e.message));
     const stop2 = watchSettings(setSettingsRemote);
     return () => { stop1(); stop2(); };
-  }, [user?.uid]);
+  }, [user?.uid,retry]);
 
-  const scored = tests.map((test) => ({ test, metrics: mockTestMetrics(test, settings) }));
+  const scored = (tests||[]).map((test) => ({ test, metrics: mockTestMetrics(test, settings) }));
   const avg = scored.filter((x) => x.metrics.scorePercent !== null);
-  const avgScore = avg.length ? avg.reduce((s, x) => s + x.metrics.scorePercent, 0) / avg.length : 0;
+  const avgScore = avg.length ? avg.reduce((s, x) => s + x.metrics.scorePercent, 0) / avg.length : null;
 
   return (
     <AppShell title="Mock tests" actions={<button className="primary-btn compact desktop-action" onClick={() => setShowForm((v) => !v)}>{showForm ? "Close" : "Add test"}</button>}>
+      {error&&<div className="error-box" role="alert">{error} <button className="secondary-btn" onClick={()=>setRetry(v=>v+1)}>Retry</button></div>}
       <section className="stats-grid three compact-stats">
-        <div className="stat-card blue"><span className="stat-label">Papers logged</span><strong className="stat-value">{tests.length}</strong></div>
-        <div className="stat-card success"><span className="stat-label">Average score</span><strong className="stat-value">{pct(avgScore)}</strong></div>
+        <div className="stat-card blue"><span className="stat-label">Papers logged</span><strong className="stat-value">{tests?.length??"—"}</strong></div>
+        <div className="stat-card success"><span className="stat-label">Average score</span><strong className="stat-value">{avgScore===null?"—":pct(avgScore)}</strong></div>
         <div className="stat-card purple"><span className="stat-label">Best score</span><strong className="stat-value">{avg.length ? pct(Math.max(...avg.map((x) => x.metrics.scorePercent))) : "—"}</strong></div>
       </section>
 
@@ -44,11 +48,11 @@ function MockTestsContent() {
 
       <section className="panel-card">
         <div className="section-heading"><h2>Test history</h2></div>
-        {scored.length ? <div className="mock-list">{scored.map(({ test, metrics }) => (
+        {!tests&&!error?<p>Loading tests…</p>:scored.length ? <div className="mock-list">{scored.map(({ test, metrics }) => (
           <article className="mock-card" key={test.id}>
             <div className="mock-card-main">
               <div>
-                <small>{test.date} • {(test.subjects || []).length ? test.subjects.join(", ") : test.subject}</small>
+                <small>{test.grade?`Class ${test.grade} · `:'Class not recorded · '}{formatCivilDate(test.date)} • {(test.subjects || []).length ? test.subjects.join(", ") : test.subject}</small>
                 <strong>{test.paperSource || "Mock test"}</strong>
                 <span>{test.chapter || (test.chapters || []).join(", ") || "Full syllabus"}</span>
                 <span>{test.marksObtained}/{test.totalMarks} marks{test.timeTaken ? ` • ${test.timeTaken} min` : ""}</span>
@@ -59,13 +63,14 @@ function MockTestsContent() {
               <span>Lost <strong>{metrics.totalMarksLost}</strong></span>
               <span>Potential <strong>{pct(metrics.executionPotential, 1)}</strong></span>
               {test.mainLearning && <span className="grow"><strong>{test.mainLearning}</strong></span>}
-              <button className="danger-text" onClick={() => deleteMockTest(user.uid, test.id)}>Delete</button>
+              <button className="danger-text" disabled={deleting!==null} onClick={async()=>{if(!window.confirm("Delete this recorded mock test?"))return;setDeleting(test.id);setError("");try{await deleteMockTest(user.uid,test.id);}catch(e){setError(e.message);}finally{setDeleting(null);}}}>{deleting===test.id?"Deleting…":"Delete"}</button>
             </div>
           </article>
-        ))}</div> : <div className="empty-state compact-empty"><strong>No mock tests yet</strong></div>}
+        ))}</div> : tests&&<div className="empty-state compact-empty"><strong>No mock tests yet</strong></div>}
       </section>
     </AppShell>
   );
 }
 
-export default function MockTestsPage() { return <RequireAuth><MockTestsContent /></RequireAuth>; }
+function Scoped(){const {user}=useAuth();return <MockTestsContent key={user.uid}/>;}
+export default function MockTestsPage() { return <RequireAuth><Scoped /></RequireAuth>; }

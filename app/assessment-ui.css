@@ -1,0 +1,19 @@
+/* Assessment layouts share the CRM tokens; no global element overrides. */
+.assessment-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.assessment-form label,.assessment-editor label{display:grid;gap:5px;min-width:0}
+.assessment-form select,.assessment-editor select,.assessment-editor input,.assessment-editor textarea{width:100%;min-width:0}
+.assessment-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.assessment-question{display:grid;gap:14px;max-width:100%;min-width:0}
+.assessment-question h2{overflow-wrap:anywhere}
+.assessment-question .test-option-study{white-space:normal;overflow-wrap:anywhere;min-height:44px;text-align:left}
+.assessment-nav{display:flex;flex-wrap:wrap;gap:6px}
+.assessment-nav button{min-width:40px;min-height:36px}
+.assessment-nav .assessment-current{outline:2px solid var(--crm-primary);outline-offset:1px}
+.assessment-editor{display:grid;gap:12px;padding:12px;margin:10px 0;border:1px solid var(--crm-border);border-radius:var(--crm-card-radius);background:var(--crm-page)}
+.assessment-editor .curriculum-actions{justify-content:flex-end}
+.assessment-subline{display:block;color:var(--crm-muted);margin-top:3px}
+.skill-grid>div[hidden]{display:none!important}
+@media(max-width:900px){.assessment-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.assessment-form{grid-template-columns:minmax(0,1fr)}.assessment-question .question-actions-study{flex-wrap:wrap}.assessment-nav button{min-height:44px}.assessment-form button{min-height:44px}}
+
+.mock-fields{display:grid;gap:12px;border:0;padding:0;margin:0;min-width:0}

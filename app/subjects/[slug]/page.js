@@ -1,84 +1,26 @@
 "use client";
-
-import { useMemo, useState } from "react";
-import { useParams } from "next/navigation";
-import dynamic from "next/dynamic";
-import RequireAuth from "@/components/RequireAuth";
-import AppShell from "@/components/AppShell";
-import { CardSkeleton } from "@/components/LoadingUI";
-import StatCard from "@/components/StatCard";
-import { getSubject } from "@/lib/catalog";
-import { useTracker } from "@/lib/useTracker";
-import { subjectMetrics, chapterMetrics } from "@/lib/performance";
-import { pct } from "@/lib/format";
-
-const ChapterCard = dynamic(() => import("@/components/ChapterCard"), { loading: () => <CardSkeleton className="chapter-card-skeleton" /> });
-
-function SubjectContent() {
-  const params = useParams();
-  const subject = getSubject(params.slug);
-  const { uid, progress, settings } = useTracker();
-  const [filter, setFilter] = useState("all");
-  const [search, setSearch] = useState("");
-
-  const metrics = useMemo(
-    () => subject ? subjectMetrics(subject.chapters, progress, settings) : null,
-    [subject, progress, settings],
-  );
-
-  const filtered = useMemo(() => {
-    if (!subject) return [];
-    return subject.chapters.filter((chapter) => {
-      const m = chapterMetrics(progress[chapter.id] || {}, settings);
-      const searchOk = !search.trim() || chapter.title.toLowerCase().includes(search.trim().toLowerCase());
-      const filterOk = filter === "all" ||
-        (filter === "ready" && ["Board Ready", "Mastered"].includes(m.readiness)) ||
-        (filter === "pending" && !["Board Ready", "Mastered"].includes(m.readiness));
-      return searchOk && filterOk;
-    });
-  }, [subject, progress, settings, search, filter]);
-
-  if (!subject || !metrics) {
-    return <AppShell title="Subject"><div className="empty-state"><strong>Subject not found</strong></div></AppShell>;
-  }
-
-  return (
-    <AppShell title={subject.name}>
-      <section className="stats-grid six compact-stats subject-stage-stats">
-        <StatCard label="First Cut" value={pct(metrics.firstCutPercent)} tone="purple" />
-        <StatCard label="Second Cut" value={pct(metrics.secondCutPercent)} tone="blue" />
-        <StatCard label="Third Cut" value={pct(metrics.thirdCutPercent)} tone="success" />
-        <StatCard label="Test 1" value={metrics.test1Avg === null ? "—" : pct(metrics.test1Avg)} />
-        <StatCard label="Test 2" value={metrics.test2Avg === null ? "—" : pct(metrics.test2Avg)} />
-        <StatCard label="Test 3" value={metrics.test3Avg === null ? "—" : pct(metrics.test3Avg)} />
-      </section>
-
-      <section className="filter-bar subject-filter-bar">
-        <input className="search-input" placeholder="Search chapters" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <div className="filter-chips">
-          {[["all","All"],["pending","Pending"],["ready","Ready"]].map(([value,label]) => (
-            <button key={value} onClick={() => setFilter(value)} className={filter === value ? "filter-chip active" : "filter-chip"}>{label}</button>
-          ))}
-        </div>
-      </section>
-
-      <div className="chapter-list">
-        {filtered.map((chapter) => (
-          <ChapterCard
-            key={chapter.id}
-            uid={uid}
-            chapter={chapter}
-            subjectSlug={subject.slug}
-            saved={progress[chapter.id]}
-            settings={settings}
-          />
-        ))}
-      </div>
-      {!filtered.length && <div className="empty-state compact-empty"><strong>No chapters match this filter.</strong></div>}
-    </AppShell>
-  );
+import Link from 'next/link';
+import { useEffect,useMemo,useState } from 'react';
+import { useParams } from 'next/navigation';
+import dynamic from 'next/dynamic';
+import RequireAuth from '@/components/RequireAuth';
+import AppShell from '@/components/AppShell';
+import { useAuth } from '@/components/AuthProvider';
+import { CardSkeleton } from '@/components/LoadingUI';
+import { LearningState,LearningMetric } from '@/components/LearningUI';
+import { useTracker } from '@/lib/useTracker';
+import { subjectMetrics,chapterMetrics } from '@/lib/performance';
+import { pct } from '@/lib/format';
+import { learningMode,stageLabels } from '@/lib/learningDashboard';
+const ChapterCard=dynamic(()=>import('@/components/ChapterCard'),{loading:()=> <CardSkeleton className="chapter-card-skeleton"/>});
+function SubjectContent(){
+  const {slug}=useParams();const {profile}=useAuth();const {uid,progress,settings,catalog,ready,error,retry}=useTracker();
+  const subject=catalog.subjects[slug];const mode=learningMode(profile?.grade);const primary=mode==='primary',labels=stageLabels(mode);
+  const [filter,setFilter]=useState('all'),[search,setSearch]=useState(''),[target,setTarget]=useState('');
+  useEffect(()=>{const read=()=>{try{setTarget(decodeURIComponent(window.location.hash.replace(/^#chapter-/,'')));}catch{setTarget('');}};read();window.addEventListener('hashchange',read);return()=>window.removeEventListener('hashchange',read);},[slug]);
+  useEffect(()=>{if(target){setFilter('all');setSearch('');}},[target]);
+  const metrics=useMemo(()=>subject?subjectMetrics(subject.chapters,progress,settings):null,[subject,progress,settings]);
+  const visible=useMemo(()=>new Set((subject?.chapters||[]).filter(ch=>{const m=chapterMetrics(progress[ch.id]||{},settings),complete=primary?Boolean(progress[ch.id]?.firstCutActual):['Board Ready','Mastered'].includes(m.readiness);return ch.title.toLowerCase().includes(search.trim().toLowerCase())&&(filter==='all'||(filter==='ready'?complete:!complete));}).map(ch=>ch.id)),[subject,progress,settings,search,filter,primary]);
+  return <AppShell title={subject?.name||'Subject'} actions={<Link className="secondary-btn" href="/subjects">All subjects</Link>}><div className={`learning-page learning-${mode}`}><LearningState ready={ready} error={error} retry={retry}/>{ready&&(!subject?<p className="learning-empty">This subject is not active in your current curriculum.</p>:<><div className="learning-grid learning-kpis">{primary?<><LearningMetric label="Topics learned" value={`${metrics.rows.filter(row=>row.progress.firstCutActual).length}/${metrics.trackedAreas}`}/><LearningMetric label="Topics reviewed" value={`${metrics.rows.filter(row=>row.progress.rev2Actual).length}/${metrics.trackedAreas}`}/><LearningMetric label="Practice score average" value={metrics.scoredAreas?pct(metrics.avgLatest):'—'}/></>:<>{[metrics.firstCutPercent,metrics.secondCutPercent,metrics.thirdCutPercent].map((value,i)=><LearningMetric label={labels[i]} value={metrics.trackedAreas?pct(value):'—'} key={labels[i]}/>)}<LearningMetric label="Latest chapter average" value={metrics.scoredAreas?pct(metrics.avgLatest):'—'}/></>}</div><section className="learning-filter"><label htmlFor="chapter-search">Search chapters</label><input id="chapter-search" type="search" placeholder="Chapter name" value={search} onChange={e=>setSearch(e.target.value)}/><div className="filter-chips">{[['all','All'],['pending',primary?'To learn':'Needs work'],['ready',primary?'Learned':'Ready']].map(([value,label])=><button type="button" key={value} aria-pressed={filter===value} onClick={()=>setFilter(value)} className={filter===value?'filter-chip active':'filter-chip'}>{label}</button>)}</div></section><div className="chapter-list">{subject.chapters.map(chapter=><div hidden={!visible.has(chapter.id)} key={`${uid}:${chapter.id}`}><ChapterCard uid={uid} chapter={chapter} subjectSlug={subject.slug} saved={progress[chapter.id]} settings={settings} mode={mode} focused={target===chapter.id}/></div>)}</div>{!visible.size&&<p className="learning-empty">{subject.chapters.length?'No chapters match this filter.':'No active chapters in this subject.'}</p>}</>)}</div></AppShell>;
 }
-
-export default function SubjectPage() {
-  return <RequireAuth><SubjectContent /></RequireAuth>;
-}
+export default function SubjectPage(){return <RequireAuth><SubjectContent/></RequireAuth>;}

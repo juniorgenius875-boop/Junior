@@ -34,3 +34,7 @@ export const config = {
     baseUrl: process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
   },
 };
+
+import { releasePolicy, validateProductionConfig } from './utils/release.js';
+export const release = releasePolicy(process.env);
+validateProductionConfig(process.env, config);

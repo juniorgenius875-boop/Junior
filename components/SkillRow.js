@@ -1,34 +1,41 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { saveSkillProgress } from "@/lib/firestore";
 import { skillMetrics } from "@/lib/performance";
 import { pp, statusTone } from "@/lib/format";
 
 export default function SkillRow({ uid, skill, saved, settings }) {
   const [form, setForm] = useState({ test1: "", test2: "", test3: "", notes: "", ...(saved || {}) });
+  const [dirty,setDirty]=useState(false);
+  const dirtyFields=useRef(new Set()),flight=useRef(false);
+  const [error,setError]=useState('');
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState(false);
 
-  useEffect(() => setForm({ test1: "", test2: "", test3: "", notes: "", ...(saved || {}) }), [saved]);
-  const metrics = useMemo(() => skillMetrics(form, settings), [form, settings]);
+  useEffect(() => {if(!dirty&&!saving)setForm({ test1: '',test2:'',test3:'',notes:'',...(saved||{}) });},[saved]);
+  const metrics = useMemo(() => skillMetrics(form, {...settings,masteredThreshold:skill.target??settings.masteredThreshold,goodThreshold:Math.min(skill.target??settings.masteredThreshold,settings.goodThreshold)}), [form, settings,skill.target]);
 
   function change(key, value) {
+    dirtyFields.current.add(key);setDirty(true);setError('');
     setSavedMsg(false);
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
   async function save() {
-    setSaving(true);
+    if(flight.current||!dirty)return;flight.current=true;setSaving(true);
     try {
-      const values = { ...form };
+      const values = Object.fromEntries([...dirtyFields.current].map(k=>[k,form[k]]));
       ["test1", "test2", "test3"].forEach((key) => {
-        values[key] = values[key] === "" || values[key] === null ? null : Math.max(0, Math.min(100, Number(values[key])));
+        if(!Object.hasOwn(values,key))return;
+        const raw=values[key];values[key]=raw===''||raw==null?null:Number(raw);
+        if(values[key]!==null&&(!Number.isFinite(values[key])||values[key]<0||values[key]>100))throw new Error('Scores must be between 0 and 100');
       });
-      await saveSkillProgress(uid, skill, values);
-      setSavedMsg(true);
-    } finally {
-      setSaving(false);
+      const persisted=await saveSkillProgress(uid, skill, values);
+      setForm({test1:'',test2:'',test3:'',notes:'',...persisted});
+      setSavedMsg(true);setDirty(false);dirtyFields.current.clear();
+    } catch(e){setError(e.message||'Could not save skill');} finally {
+      flight.current=false;setSaving(false);
     }
   }
 
@@ -39,10 +46,10 @@ export default function SkillRow({ uid, skill, saved, settings }) {
         <div className="skill-result"><span className={`pill ${statusTone(metrics.status)}`}>{metrics.status}</span><strong>{metrics.latest === null ? "—" : `${Math.round(metrics.latest)}%`}</strong></div>
       </div>
       <div className="score-inputs">
-        {[1,2,3].map((n) => <label key={n}>Test {n}<input type="number" min="0" max="100" inputMode="decimal" value={form[`test${n}`] ?? ""} onChange={(e) => change(`test${n}`, e.target.value)} placeholder="%" /></label>)}
+        {[1,2,3].map((n) => <label key={n}>Test {n}<input type="number" min="0" max="100" step="any" disabled={saving} inputMode="decimal" value={form[`test${n}`] ?? ""} onChange={(e) => change(`test${n}`, e.target.value)} placeholder="%" /></label>)}
       </div>
-      <textarea rows="2" value={form.notes || ""} onChange={(e) => change("notes", e.target.value)} placeholder="Notes / improvement action" />
-      <div className="skill-row-footer"><small>{metrics.trend === null ? `Target ${skill.target}%` : `Trend ${pp(metrics.trend)}`}</small><div>{savedMsg && <span className="save-ok">Saved</span>} <button onClick={save} disabled={saving} className="secondary-btn compact">{saving ? "Saving…" : "Save"}</button></div></div>
+      <textarea disabled={saving} maxLength={2000} aria-label="Skill notes" rows="2" value={form.notes || ""} onChange={(e) => change("notes", e.target.value)} placeholder="Notes / improvement action" />
+      <div className="skill-row-footer"><small>{metrics.trend === null ? `Target ${skill.target}%` : `Target ${skill.target}% · Trend ${pp(metrics.trend)}`}</small><div>{error&&<span className='save-error'>{error}</span>}{savedMsg && <span className="save-ok">Saved</span>} <button onClick={save} disabled={saving||!dirty} className="secondary-btn compact">{saving ? "Saving…" : "Save"}</button></div></div>
     </div>
   );
 }

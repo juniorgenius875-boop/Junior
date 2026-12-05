@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Icon from "@/components/Icons";
 
 function clamp(value, min = 0, max = 100) {
@@ -95,29 +95,19 @@ export function RiskDonut({ distribution = {}, total = 0 }) {
   return <div className="analytics-risk-wrap">
     <div className="analytics-risk-donut" style={style}><div><strong>{total || 0}</strong><span>students</span></div></div>
     <div className="analytics-risk-legend">
-      <div><i className="high"/><span>High risk</span><strong>{high}</strong></div>
-      <div><i className="medium"/><span>Medium risk</span><strong>{medium}</strong></div>
-      <div><i className="low"/><span>Low risk</span><strong>{low}</strong></div>
-      <div><i className="nodata"/><span>No prediction</span><strong>{noData}</strong></div>
+      <div><i className="high"/><span>High model label</span><strong>{high}</strong></div>
+      <div><i className="medium"/><span>Medium model label</span><strong>{medium}</strong></div>
+      <div><i className="low"/><span>Low model label</span><strong>{low}</strong></div>
+      <div><i className="nodata"/><span>No model output</span><strong>{noData}</strong></div>
     </div>
   </div>;
 }
 
 export function AnalyticsModal({ open, title, subtitle, onClose, children, wide = false }) {
-  useEffect(() => {
-    if (!open) return undefined;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (event) => { if (event.key === "Escape") onClose?.(); };
-    window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", onKey); };
-  }, [open, onClose]);
-
-  if (!open) return null;
-  return <div className="analytics-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose?.(); }}>
-    <section className={`analytics-modal${wide ? " wide" : ""}`} role="dialog" aria-modal="true" aria-label={title}>
-      <header className="analytics-modal-head"><div><span className="admin-card-kicker">Detailed view</span><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div><button type="button" className="analytics-modal-close" onClick={onClose} aria-label="Close"><Icon name="close" size={18}/></button></header>
-      <div className="analytics-modal-body">{children}</div>
-    </section>
-  </div>;
+  const ref = useRef(null);
+  useEffect(() => { const node=ref.current; if(!node)return; if(open&&!node.open)node.showModal();else if(!open&&node.open)node.close(); }, [open]);
+  return <dialog ref={ref} className={`analytics-modal crm-dialog${wide ? " wide" : ""}`} aria-label={title} onCancel={event=>{event.preventDefault();onClose?.();}} onClick={event=>{if(event.target===event.currentTarget)onClose?.();}}>
+    <div className="crm-dialog-inner"><header className="analytics-modal-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div><button type="button" className="analytics-modal-close" onClick={onClose} aria-label="Close"><Icon name="close" size={18}/></button></header>
+    <div className="analytics-modal-body">{open&&children}</div></div>
+  </dialog>;
 }

@@ -1,7 +1,8 @@
 "use client";
+import {istDate} from '@/lib/schedule.mjs';
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import RequireAuth from "@/components/RequireAuth";
 import AppShell from "@/components/AppShell";
 import Icon from "@/components/Icons";
@@ -64,26 +65,30 @@ function DashboardContent() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
+  const [gradeFilter,setGradeFilter]=useState("all");
   const [showSettings, setShowSettings] = useState(false);
   const [savingSettings, setSavingSettings] = useState(false);
 
+  const loadId=useRef(0);
   const load = useCallback(async (quiet = false) => {
+    const id=++loadId.current;
     if (quiet) setRefreshing(true); else setLoading(true);
     setError("");
     try {
-      setData(await adminApi.dashboard(dateKey()));
+      const result=await adminApi.dashboard(istDate(),gradeFilter);
+      if(id===loadId.current)setData(result);
     } catch (err) {
-      setError(err?.message || "Could not load the admin dashboard.");
+      if(id===loadId.current)setError(err?.message || "Could not load the admin dashboard.");
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if(id===loadId.current){setLoading(false);setRefreshing(false);}
     }
-  }, []);
+  }, [gradeFilter]);
 
   useEffect(() => {
+    setData(null);
     load();
     const id = setInterval(() => load(true), 60000);
-    return () => clearInterval(id);
+    return () => {clearInterval(id);loadId.current++;};
   }, [load]);
 
   const students = data?.students || [];
@@ -97,7 +102,7 @@ function DashboardContent() {
         || (filter === "active" && student.lastSeenAt && (Date.now() - new Date(student.lastSeenAt).getTime()) <= 7 * 86400000);
       return matchesSearch && matchesFilter;
     });
-  }, [students, search, filter]);
+  }, [students, search, filter,gradeFilter]);
 
   const attentionStudents = useMemo(() => students
     .filter((student) => ["At Risk", "Needs Attention"].includes(student.status))
@@ -112,7 +117,7 @@ function DashboardContent() {
   const weeklyMax = Math.max(1, ...(data?.weekly || []).map((row) => row.planned));
 
   async function exportReport() {
-    try { await adminApi.downloadStudents(); } catch (err) { setError(err?.message || "Could not export report."); }
+    try { await adminApi.downloadStudents({grade:gradeFilter}); } catch (err) { setError(err?.message || "Could not export report."); }
   }
 
   async function updateSettings(event) {
@@ -141,19 +146,20 @@ function DashboardContent() {
     <AppShell
       admin
       title="Dashboard"
-      subtitle="Monitor every student, study-plan execution and learning performance"
-      actions={<div className="admin-header-actions">
+      subtitle={gradeFilter==="all"?"All active students":gradeFilter==="unassigned"?"Unassigned class · active students":`Class ${gradeFilter} · active students`}
+      actions={<div className="admin-header-actions"><select aria-label="Filter student class" value={gradeFilter} onChange={e=>setGradeFilter(e.target.value)}><option value="all">All classes</option>{Array.from({length:10},(_,i)=><option key={i} value={i+1}>Class {i+1}</option>)}<option value="unassigned">Unassigned</option></select>
         <button className="secondary-btn compact" type="button" onClick={() => load(true)} disabled={refreshing}><Icon name="activity" size={15}/>{refreshing ? "Refreshing" : "Refresh"}</button>
-        <button className="secondary-btn compact desktop-action" type="button" onClick={exportReport}><Icon name="clipboard" size={15}/>Export</button>
+        <button className="secondary-btn compact desktop-action" type="button" onClick={exportReport}><Icon name="clipboard" size={15}/>Export class report</button>
         <Link className="primary-btn compact" href="/admin/planner"><Icon name="calendar" size={15}/>Assign work</Link>
       </div>}
     >
       {error && <div className="error-box admin-dashboard-error">{error}</div>}
+      {!data?<div className="panel-card"><p>Dashboard data unavailable.</p><button className="secondary-btn" onClick={()=>load()}>Retry</button></div>:<>
 
       <section className="admin-kpi-grid">
         <KpiCard icon="user" label="Total students" value={overview.totalStudents || 0} helper={`${overview.active7d || 0} active in last 7 days`} tone="blue"/>
         <KpiCard icon="activity" label="Average readiness" value={percent(overview.averageReadiness)} helper="Board-ready chapters across all students" tone="purple"/>
-        <KpiCard icon="trophy" label="Average test score" value={percent(overview.averageTest)} helper="Latest recorded student tests" tone="green"/>
+        <KpiCard icon="trophy" label="Average test score" value={overview.averageTest==null?"—":percent(overview.averageTest)} helper="Latest recorded student tests (current class where tagged)" tone="green"/>
         <KpiCard icon="target" label="Needs attention" value={overview.atRisk || 0} helper="At-risk or below expected performance" tone="orange"/>
         <KpiCard icon="clipboard" label="Tasks today" value={`${overview.todayCompleted || 0}/${overview.todayPlanned || 0}`} helper="Completed versus planned" tone="cyan"/>
         <KpiCard icon="clock" label="Active today" value={overview.active24h || 0} helper="Students seen in the last 24 hours" tone="slate"/>
@@ -231,7 +237,7 @@ function DashboardContent() {
 
       <section className="admin-dashboard-grid admin-dashboard-grid-secondary below-fold-panel">
         <article className="admin-dashboard-card admin-attention-card">
-          <div className="admin-card-heading"><div><span className="admin-card-kicker">Intervention</span><h2>Students needing attention</h2><p>Prioritized using missed work, latest scores and AI risk.</p></div><span className="admin-card-meta">{attentionStudents.length} shown</span></div>
+          <div className="admin-card-heading"><div><span className="admin-card-kicker">Intervention</span><h2>Students needing attention</h2><p>Prioritized using missed work and latest recorded scores.</p></div><span className="admin-card-meta">{attentionStudents.length} shown</span></div>
           <div className="admin-attention-list">
             {attentionStudents.length ? attentionStudents.map((student) => <Link href={`/admin/users/${student.id}`} className="admin-attention-row" key={student.id}>
               <span className="admin-student-avatar">{initials(student.name)}</span>
@@ -261,6 +267,7 @@ function DashboardContent() {
           <div><span className="admin-card-kicker">Student management</span><h2>All student progress</h2><p>Complete progress view for every active student. Open a student for chapter-level detail.</p></div>
           <div className="admin-student-controls">
             <div className="admin-search-box"><Icon name="search" size={16}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search student, email or school"/></div>
+            
             <select value={filter} onChange={(event) => setFilter(event.target.value)}>
               <option value="all">All students</option>
               <option value="risk">Needs attention</option>
@@ -278,7 +285,7 @@ function DashboardContent() {
               <span>Student</span><span>Board readiness</span><span>1st Cut</span><span>2nd Cut</span><span>3rd Cut</span><span>Latest test</span><span>Today</span><span>Overdue</span><span>Status</span><span/>
             </div>
             {filteredStudents.map((student) => <Link href={`/admin/users/${student.id}`} className="admin-student-table-row" key={student.id}>
-              <div className="admin-student-cell identity"><span className="admin-student-avatar">{initials(student.name)}</span><div><strong>{student.name}</strong><small>{student.grade ? `Grade ${student.grade}` : "Student"}{student.school ? ` · ${student.school}` : ""}</small><em>{student.email}</em></div></div>
+              <div className="admin-student-cell identity"><span className="admin-student-avatar">{initials(student.name)}</span><div><strong>{student.name}</strong><small>{student.grade ? `Class ${String(student.grade).replace(/^(class|grade)\s*/i,'')}` : "Student"}{student.school ? ` · ${student.school}` : ""}</small><em>{student.email}</em></div></div>
               <div className="admin-student-cell readiness"><div><strong>{percent(student.boardReadiness)}</strong><small>{student.weakChapters} weak chapter{student.weakChapters === 1 ? "" : "s"}</small></div><ProgressBar value={student.boardReadiness} tone="blue"/></div>
               <span className="admin-number-cell">{percent(student.firstCutPercent)}</span>
               <span className="admin-number-cell">{percent(student.secondCutPercent)}</span>
@@ -294,6 +301,7 @@ function DashboardContent() {
 
         {!filteredStudents.length && <div className="admin-empty-state table-empty"><Icon name="search" size={22}/><div><strong>No students match this view</strong><span>Try changing the search or filter.</span></div></div>}
       </section>
+      </>}
     </AppShell>
   );
 }

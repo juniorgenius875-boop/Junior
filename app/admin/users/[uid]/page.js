@@ -1,4 +1,6 @@
 "use client";
+import AcademicReport from "@/components/AcademicReport";
+import {istDate} from '@/lib/schedule.mjs';
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -16,7 +18,7 @@ const SubjectProgressGraphic = dynamic(() => import("@/components/AdminVisuals")
 const TaskStatusGraphic = dynamic(() => import("@/components/AdminVisuals").then((m) => m.TaskStatusGraphic), { loading: () => <CardSkeleton /> });
 const TestTrendGraphic = dynamic(() => import("@/components/AdminVisuals").then((m) => m.TestTrendGraphic), { loading: () => <CardSkeleton /> });
 const WeeklyTaskChart = dynamic(() => import("@/components/AdminVisuals").then((m) => m.WeeklyTaskChart), { loading: () => <CardSkeleton /> });
-import { SUBJECT_ORDER, SUBJECTS } from "@/lib/catalog";
+import { useClassCatalog } from '@/components/CurriculumProvider';
 import { DEFAULT_SETTINGS, dashboardMetrics, chapterMetrics } from "@/lib/performance";
 import { dateKey, taskCounts, taskStatusLabel, taskStatusTone } from "@/lib/adminAnalytics";
 import {
@@ -28,7 +30,7 @@ import {
 } from "@/lib/firestore";
 import { pct, statusTone } from "@/lib/format";
 
-const subjects = SUBJECT_ORDER.map((slug) => SUBJECTS[slug]);
+
 
 function displayTime(activity) {
   if (activity.startTime && activity.endTime) return `${activity.startTime} – ${activity.endTime}`;
@@ -42,6 +44,8 @@ function UserProgressContent() {
   const uid = params.uid;
   const { user, profile } = useAuth();
   const [student, setStudent] = useState(null);
+  const [reportOpen,setReportOpen]=useState(false);
+  const [studentError,setStudentError]=useState("");
   const [progress, setProgress] = useState({});
   const [settingsRemote, setSettingsRemote] = useState(null);
   const [activities, setActivities] = useState([]);
@@ -50,7 +54,8 @@ function UserProgressContent() {
 
   useEffect(() => {
     let active = true;
-    getUserProfile(uid).then((row) => active && setStudent(row));
+    setStudent(null);setStudentError("");setShowMockTestForm(false);setReportOpen(false);setProgress({});setActivities([]);setTests([]);
+    getUserProfile(uid).then(row=>{if(active){if(!row||row.role!=="student")setStudentError("Student not found");else setStudent(row);}}).catch(e=>{if(active)setStudentError(e.message||"Unable to load student");});
     const stops = [
       watchChapterProgress(uid, setProgress),
       watchSettings(setSettingsRemote),
@@ -61,15 +66,18 @@ function UserProgressContent() {
   }, [uid]);
 
   const settings = useMemo(() => ({ ...DEFAULT_SETTINGS, ...(settingsRemote || {}) }), [settingsRemote]);
-  const metrics = useMemo(() => dashboardMetrics(subjects, progress, settings), [progress, settings]);
-  const today = dateKey();
+  const catalog=useClassCatalog(student?.profile?.grade);
+  const subjects=useMemo(()=>catalog.order.map(slug=>catalog.subjects[slug]),[catalog]);
+  const metrics = useMemo(() => dashboardMetrics(subjects, progress, settings), [subjects,progress, settings]);
+  const today = istDate();
   const todayActivities = useMemo(() => activities.filter((item) => item.scheduledDate === today), [activities, today]);
   const todayCounts = useMemo(() => taskCounts(todayActivities), [todayActivities]);
   const recentMissed = useMemo(() => activities
-    .filter((item) => taskStatusLabel(item) === "Missed")
+    .filter((item) => ["Missed","Overdue"].includes(taskStatusLabel(item)))
     .sort((a, b) => String(b.scheduledDate || "").localeCompare(String(a.scheduledDate || "")))
     .slice(0, 6), [activities]);
 
+  if(!student)return <AppShell title="Student progress">{studentError?<p role="alert">{studentError}</p>:<p>Loading student…</p>}<Link href="/admin">All students</Link></AppShell>;
   return (
     <AppShell
       admin
@@ -77,6 +85,8 @@ function UserProgressContent() {
       subtitle={student?.email || ""}
       actions={<div className="live-actions"><Link href={`/admin/planner?student=${uid}`} className="primary-btn compact">Assign work</Link><button className="secondary-btn compact desktop-action" onClick={() => setShowMockTestForm((value) => !value)}>{showMockTestForm ? "Close test form" : "Add mock test"}</button><Link href="/admin" className="secondary-btn compact">All students</Link></div>}
     >
+      <div className="report-detail-nav"><button className={!reportOpen?"primary-btn compact":"secondary-btn compact"} onClick={()=>setReportOpen(false)}>Progress overview</button><button className={reportOpen?"primary-btn compact":"secondary-btn compact"} onClick={()=>setReportOpen(true)}>Academic report</button></div>
+      {reportOpen?<AcademicReport key={uid} studentId={uid}/>:<>
       <section className="stats-grid four compact-stats">
         <StatCard label="Today completed" value={`${todayCounts.completed}/${todayCounts.total}`} tone="success" />
         <StatCard label="First Cut" value={pct(metrics.firstCutPercent)} tone="blue" />
@@ -89,6 +99,7 @@ function UserProgressContent() {
       {showMockTestForm && (
         <section className="panel-card form-panel">
           <MockTestForm
+            grade={student?.profile?.grade}
             uid={uid}
             settings={settings}
             heading={`Add mock test for ${student?.name || "student"}`}
@@ -167,6 +178,7 @@ function UserProgressContent() {
           }))}
         </div>
       </section>
+      </>}
     </AppShell>
   );
 }

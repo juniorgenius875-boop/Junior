@@ -1,0 +1,118 @@
+/* Student-only visual system. The admin CRM palette remains on :root. */
+[data-learning-theme] {
+  --crm-font: "Nunito", "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --crm-page: #f9f8ff; --crm-card: #fff; --crm-sidebar: #fff; --crm-topbar: #fff;
+  --crm-heading: #30264b; --crm-text: #3c3453; --crm-muted: #625b76; --crm-label: #544b68;
+  --crm-border: #e3ddef; --crm-border-soft: #f0edf7; --crm-input-empty: #fbfaff;
+  --crm-primary: #7653bd; --crm-primary-dark: #6545ab; --crm-primary-ink: #563a99; --crm-primary-soft: #eee7ff;
+  --crm-success: #258764; --crm-success-ink: #176346; --crm-success-soft: #e1f6ec;
+  --crm-warning: #bd811e; --crm-warning-ink: #80530b; --crm-warning-soft: #fff1ce;
+  --crm-danger: #c44b62; --crm-danger-ink: #a33147; --crm-danger-soft: #ffedf0;
+  --crm-purple: #7653bd; --purple-soft: #eee7ff;
+  --cyan: #337c9a; --cyan-soft: #e5f5fc; --pink: #b85380; --pink-soft: #fce7f1;
+  --crm-card-radius: 16px; --crm-control-radius: 11px; --crm-gap: 14px; --crm-section-gap: 18px;
+  --crm-card-shadow: 0 3px 12px rgba(62,43,104,.045);
+  --crm-dialog-shadow: 0 16px 40px rgba(62,43,104,.16); --crm-popover-shadow: 0 8px 24px rgba(62,43,104,.12);
+  --bg: var(--crm-page); --card: var(--crm-card); --soft: var(--crm-border-soft); --soft-2: var(--crm-page);
+  --text: var(--crm-text); --muted: var(--crm-muted); --line: var(--crm-border);
+  --blue: var(--crm-primary); --blue-strong: var(--crm-primary-ink); --blue-soft: var(--crm-primary-soft);
+  --green: var(--crm-success); --green-soft: var(--crm-success-soft); --orange: var(--crm-warning); --orange-soft: var(--crm-warning-soft);
+  --red: var(--crm-danger); --red-soft: var(--crm-danger-soft); --purple: var(--crm-purple);
+  --shadow: var(--crm-card-shadow); --shadow-hover: var(--crm-card-shadow); --radius: var(--crm-card-radius); --radius-sm: var(--crm-control-radius);
+  --v2-bg: var(--crm-page); --v2-surface: var(--crm-card); --v2-surface-soft: var(--crm-page); --v2-border: var(--crm-border);
+  --v2-text: var(--crm-text); --v2-muted: var(--crm-muted); --v2-primary: var(--crm-primary); --v2-primary-strong: var(--crm-primary-ink); --v2-primary-soft: var(--crm-primary-soft);
+  --v2-green: var(--crm-success); --v2-green-soft: var(--crm-success-soft); --v2-purple: var(--crm-purple); --v2-purple-soft: var(--purple-soft); --v2-orange: var(--crm-warning); --v2-orange-soft: var(--crm-warning-soft); --v2-shadow: var(--crm-card-shadow); --v2-shadow-hover: var(--crm-card-shadow);
+  font-family: var(--crm-font); font-size: 15px; line-height: 1.55; color: var(--crm-text); color-scheme: light;
+}
+[data-learning-theme="primary"] { --crm-page:#fffaf5; --crm-card-radius:20px; --crm-control-radius:13px; --crm-gap:16px; --crm-section-gap:20px; font-size:16px; }
+[data-learning-theme="secondary"], [data-learning-theme="legacy"] { --crm-page:#f6f8fc; --crm-primary:#4a6cb9; --crm-primary-dark:#395da8; --crm-primary-ink:#315492; --crm-primary-soft:#e8efff; --crm-heading:#26344d; --crm-text:#34425b; --crm-muted:#56647a; --crm-label:#4e5c73; --crm-border:#dfe5ef; --crm-border-soft:#edf1f8; --crm-input-empty:#fafbfe; --crm-card-radius:12px; --crm-control-radius:9px; --crm-gap:12px; --crm-section-gap:16px; }
+[data-learning-theme] :focus-visible { outline-color:var(--crm-primary-dark); }
+/* The light topbar has its own foreground; preserve navigation geometry. */
+[data-learning-theme] .crm-topbar { color:var(--crm-heading); padding-inline:18px; }
+[data-learning-theme] :is(.crm-module,.crm-account-name small) {color:var(--crm-muted)}
+[data-learning-theme] .crm-topbar-divider {border-color:var(--crm-border)}
+[data-learning-theme] .crm-mobile-trigger {color:var(--crm-primary-ink)}
+[data-learning-theme] .crm-route-name {font-size:15px;font-weight:700}
+[data-learning-theme] .crm-brand {gap:10px}
+[data-learning-theme] .crm-brand-mark {background:var(--crm-primary-dark);border-radius:12px;width:36px;height:36px}
+[data-learning-theme] .crm-brand strong {font-size:16px;font-weight:700}
+[data-learning-theme] .crm-brand small {font-size:12px;color:var(--crm-muted)}
+[data-learning-theme] .crm-nav {padding:10px}
+[data-learning-theme] .crm-nav-group {gap:5px;margin-bottom:12px}
+[data-learning-theme] .crm-nav-group-toggle {font-size:12px;font-weight:700}
+[data-learning-theme] .crm-nav-link {min-height:44px;font-size:14px;font-weight:600;padding:8px 11px;gap:10px}
+[data-learning-theme] .crm-nav-link svg {color:var(--crm-primary-ink);width:19px;height:19px}
+[data-learning-theme] .crm-nav-link.selected {font-weight:700;background:var(--crm-primary-soft);color:var(--crm-primary-ink)}
+[data-learning-theme] .crm-nav-link:hover {background:var(--crm-border-soft)}
+[data-learning-theme] .crm-avatar {width:36px;height:36px;font-size:14px;font-weight:700}
+[data-learning-theme] .crm-account-name strong {font-size:14px}
+[data-learning-theme] .crm-sidebar-collapse {font-size:14px}
+[data-learning-theme] .crm-route-body {padding:20px 22px 28px}
+[data-learning-theme] .crm-page-header {gap:12px;margin-bottom:var(--crm-section-gap)}
+[data-learning-theme] .crm-page-header h1 {font-size:clamp(24px,2.5vw,30px);font-weight:700;line-height:1.25}
+[data-learning-theme] .crm-page-header p {font-size:14px;line-height:1.5;margin-top:5px}
+[data-learning-theme] .crm-page-header.student-welcome {padding:22px;background:var(--crm-primary-soft);border:1px solid var(--crm-border);border-radius:var(--crm-card-radius)}
+[data-learning-theme="primary"] .crm-page-header.student-welcome {background:#f0e8ff}
+[data-learning-theme] :is(.panel-card,.hero-card,.subject-card,.chapter-card,.skill-row-card,.stat-card,.ui-v2-panel,.assessment-card-study,.learning-panel,.learning-subject,.learning-metric,.vocab-card,.mock-card,.profile-hero-card,.intelligence-subject) {padding:16px;border-radius:var(--crm-card-radius);border-color:var(--crm-border);box-shadow:var(--crm-card-shadow)}
+[data-learning-theme] :is(h2,.learning-panel-head h2,.panel-card h2,.hero-card h2) {font-size:19px;font-weight:700;line-height:1.35;color:var(--crm-heading)}
+[data-learning-theme] :is(h3,.learning-panel h3,.learning-subject h3,.intelligence-subject h3) {font-size:17px;font-weight:700;line-height:1.35;color:var(--crm-heading)}
+[data-learning-theme] :is(.learning-metric>span,.learning-metric>small,.learning-list small,.learning-test-row small,.learning-note,.learning-subject-top,.learning-subject-footer,.learning-progress>div,.stat-card-modern .stat-label,.stat-card-modern small,.report-kpi span,.intelligence-metrics span,.section-kicker) {font-size:13px;line-height:1.45}
+[data-learning-theme] :is(.learning-metric>strong,.stat-card-modern .stat-value) {font-size:28px;font-weight:700}
+[data-learning-theme] .learning-kpis>.learning-metric:nth-child(4n+1) {background:#eee7ff}
+[data-learning-theme] .learning-kpis>.learning-metric:nth-child(4n+2) {background:#e1f6ec}
+[data-learning-theme] .learning-kpis>.learning-metric:nth-child(4n+3) {background:#fff1ce}
+[data-learning-theme] .learning-kpis>.learning-metric:nth-child(4n+4) {background:#e5f5fc}
+[data-learning-theme] .learning-subject {--subject-accent:#563a99;--subject-bg:#eee7ff;gap:12px;background:var(--subject-bg);border:1px solid var(--crm-border);min-height:160px}
+[data-learning-theme] .learning-subject[data-tone="mint"] {--subject-accent:#176346;--subject-bg:#e1f6ec}
+[data-learning-theme] .learning-subject[data-tone="sky"] {--subject-accent:#275e89;--subject-bg:#e5f5fc}
+[data-learning-theme] .learning-subject[data-tone="peach"] {--subject-accent:#944c31;--subject-bg:#ffede1}
+[data-learning-theme] .learning-subject[data-tone="sun"] {--subject-accent:#80530b;--subject-bg:#fff1ce}
+[data-learning-theme] .learning-subject[data-tone="rose"] {--subject-accent:#924168;--subject-bg:#fce7f1}
+[data-learning-theme="secondary"] .learning-subject,[data-learning-theme="legacy"] .learning-subject {background:var(--crm-card);border-top:4px solid var(--subject-accent)}
+[data-learning-theme] .learning-subject:hover {background:var(--subject-bg);border-color:var(--subject-accent)}
+[data-learning-theme] .learning-subject-top {justify-content:flex-start;gap:8px}
+[data-learning-theme] .learning-subject-top .pill {margin-inline-start:auto}
+[data-learning-theme] .student-subject-icon {width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--subject-accent);background:rgba(255,255,255,.85);flex:0 0 40px}
+[data-learning-theme] .learning-subject-footer {color:var(--subject-accent);font-weight:700;border-top-color:var(--crm-border);min-height:34px}
+[data-learning-theme] .learning-progress progress {height:10px;border-radius:999px}
+[data-learning-theme] .learning-subject progress {accent-color:var(--subject-accent);background:rgba(255,255,255,.8)}
+[data-learning-theme] .learning-subject progress::-webkit-progress-bar {background:rgba(255,255,255,.8)}
+[data-learning-theme] .learning-subject progress::-webkit-progress-value {background:var(--subject-accent)}
+[data-learning-theme] .learning-subject progress::-moz-progress-bar {background:var(--subject-accent)}
+[data-learning-theme="secondary"] .learning-subject progress,[data-learning-theme="legacy"] .learning-subject progress {background:var(--subject-bg)}
+[data-learning-theme="secondary"] .learning-subject progress::-webkit-progress-bar,[data-learning-theme="legacy"] .learning-subject progress::-webkit-progress-bar {background:var(--subject-bg)}
+[data-learning-theme] .learning-progress strong {font-size:14px}
+[data-learning-theme] :is(.primary-btn,.secondary-btn,.ghost-btn,.crm-date-open) {min-height:44px;font-size:14px;font-weight:700;line-height:1.4;padding:10px 15px;border-radius:var(--crm-control-radius)}
+[data-learning-theme] :is(.text-link,.text-btn) {font-size:14px;font-weight:700}
+[data-learning-theme] :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {font-size:16px;min-height:44px;line-height:1.4;padding:10px 12px;border-radius:var(--crm-control-radius)}
+[data-learning-theme] label {font-size:14px;line-height:1.45;font-weight:600}
+[data-learning-theme] :is(.learning-stage-tabs,.study-calendar-modes,.assessment-nav,.report-tabs) {gap:8px}
+[data-learning-theme] .study-calendar-cell.selected {background:var(--crm-primary-soft);border-color:var(--crm-primary)}
+[data-learning-theme] .study-calendar-cell {border-radius:var(--crm-control-radius)}
+[data-learning-theme] .assessment-question h2 {font-size:21px;line-height:1.45}
+[data-learning-theme] .assessment-question .test-option-study {border-radius:var(--crm-control-radius);font-size:16px;min-height:52px;padding:12px;color:var(--crm-text)}
+[data-learning-theme] .intelligence-messages .tutor-bubble {border-radius:var(--crm-card-radius);line-height:1.65;font-size:15px}
+[data-learning-theme] .learning-list li {padding-block:12px}
+[data-learning-theme] .learning-tools a {flex:1 1 140px;text-align:center;justify-content:center}
+[data-learning-theme="primary"] .learning-panel-head h2 {font-size:21px}
+[data-learning-theme="primary"] .learning-subject h3 {font-size:21px}
+[data-learning-theme="primary"] .learning-kpis>.learning-metric>strong {font-size:30px}
+[data-learning-theme="primary"] .learning-list strong {font-size:16px}
+[data-learning-theme="primary"] .learning-subject {min-height:180px}
+[data-learning-theme="primary"] :is(.learning-list small,.learning-progress>div,.learning-subject-footer) {font-size:14px}
+[data-learning-theme="primary"] .assessment-question .test-option-study {min-height:56px;font-size:17px}
+@media(max-width:899px){[data-learning-theme] .crm-route-body{padding:14px 12px 24px}[data-learning-theme] .crm-topbar{padding-inline:8px}[data-learning-theme] .crm-page-header.student-welcome{padding:16px}[data-learning-theme] .crm-page-actions{width:auto;max-width:100%}}
+@media(max-width:600px){[data-learning-theme] .crm-route-body{padding:12px 10px calc(20px + env(safe-area-inset-bottom))}[data-learning-theme] .crm-page-header h1{font-size:25px}[data-learning-theme] :is(.learning-panel,.learning-metric,.learning-subject,.panel-card,.chapter-card){padding:12px}[data-learning-theme] .learning-kpis>.learning-metric>strong{font-size:25px}[data-learning-theme] .crm-page-actions{width:100%}[data-learning-theme] .study-calendar-cell{border-radius:6px}[data-learning-theme] .learning-tools a{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){[data-learning-theme] *,[data-learning-theme] *::before,[data-learning-theme] *::after{animation-duration:.01ms;transition-duration:.01ms;scroll-behavior:auto}}
+/* Portal calendar and tight field widths: keep the original value display intact. */
+.crm-picker[data-learning-theme] {width:min(390px,calc(100vw - 24px));font-family:var(--crm-font)}
+[data-learning-theme] .crm-date-open {flex-basis:44px;padding:0;min-width:44px}
+[data-learning-theme] .crm-calendar-nav {grid-template-columns:36px minmax(0,1fr) minmax(0,.65fr) 36px}
+[data-learning-theme] .crm-calendar-nav select {min-width:0;width:100%;padding:6px 3px;font-size:13px}
+[data-learning-theme] .crm-calendar-nav .ghost-btn {padding:0;min-width:0}
+[data-learning-theme] .crm-calendar-grid button {min-height:40px}
+[data-learning-theme] .crm-dialog-footer {flex-wrap:wrap}
+[data-learning-theme] .crm-date-control.has-value .crm-date-native:not(:focus-within) .crm-date-display {font-size:14px}
+[data-learning-theme] :is(.vocab-hero-mark,.vocab-letter) {font-family:var(--crm-font)}
+[data-learning-theme] .tutor-bubble-row.user .tutor-bubble small {color:#fff}
+[data-learning-theme] :is(.activity-main p,.vocab-note,.mock-card-main small,.study-calendar-caption) {color:var(--crm-muted);font-size:13px}

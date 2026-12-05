@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { requireAuth, requireAdmin } from '../middleware/auth.js';
+import { normalizeClass } from '../utils/validation.js';
+import { activeCatalog, gradeKey } from '../utils/curriculum.js';
+import { getCurriculum,getAllCurricula,editCurriculum } from '../services/curriculum.js';
+const router=Router();router.use(requireAuth);
+router.get('/',async(req,res,next)=>{try{res.set('Cache-Control','no-store');const docs=req.user.role==='admin'?await getAllCurricula():[await getCurriculum(gradeKey(req.user.profile?.grade))];res.json(docs.map(activeCatalog));}catch(e){next(e);}});
+router.get('/manage',requireAdmin,async(req,res,next)=>{try{res.set('Cache-Control','no-store');res.json(await getAllCurricula());}catch(e){next(e);}});
+router.post('/manage/:grade',requireAdmin,async(req,res,next)=>{try{const grade=normalizeClass(req.params.grade);if(!grade)return res.status(400).json({message:'Class must be 1–10'});res.json(await editCurriculum(grade,req.body,req.user._id));}catch(e){next(e);}});
+export default router;

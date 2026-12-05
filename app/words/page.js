@@ -1,11 +1,14 @@
 "use client";
 
+import { formatCivilDate } from "@/lib/uiDate";
+import DateTimeField from "@/components/DateTimeField";
+
 import { useEffect, useMemo, useState } from "react";
 import RequireAuth from "@/components/RequireAuth";
 import AppShell from "@/components/AppShell";
 import StatCard from "@/components/StatCard";
 import { useAuth } from "@/components/AuthProvider";
-import { SUBJECT_ORDER, SUBJECTS } from "@/lib/catalog";
+import { useClassCatalog } from '@/components/CurriculumProvider';
 import { addVocabularyWord, deleteVocabularyWord, watchVocabulary } from "@/lib/firestore";
 
 function dateKey(date = new Date()) {
@@ -24,12 +27,12 @@ function startOfWeekKey() {
 
 function displayDate(value) {
   if (!value) return "Date not entered";
-  const [y, m, d] = value.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return formatCivilDate(value);
 }
 
 function WordsContent() {
-  const { user } = useAuth();
+  const { user,profile } = useAuth();
+  const {subjects:SUBJECTS,order:SUBJECT_ORDER}=useClassCatalog(profile?.grade);
   const [words, setWords] = useState([]);
   const [search, setSearch] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("All");
@@ -113,7 +116,7 @@ function WordsContent() {
                   {SUBJECT_ORDER.map((slug) => <option key={slug}>{SUBJECTS[slug].name}</option>)}
                 </select>
               </label>
-              <label>Learned on<input name="learnedOn" type="date" defaultValue={dateKey()} /></label>
+              <label>Learned on<DateTimeField name="learnedOn" type="date" defaultValue={dateKey()} /></label>
             </div>
             <label>Example sentence<textarea name="exampleSentence" /></label>
             <label>Note<textarea name="notes" /></label>

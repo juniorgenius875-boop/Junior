@@ -9,7 +9,7 @@ export function plain(doc, { keepUserId = true } = {}) {
   if (obj.created_at && !obj.createdAt) obj.createdAt = obj.created_at;
   if (obj.updated_at && !obj.updatedAt) obj.updatedAt = obj.updated_at;
   if (!keepUserId) { delete obj.userId; delete obj.user_id; }
-  return { id, ...obj };
+  return { ...obj, id };
 }
 
 export function publicUser(doc) {

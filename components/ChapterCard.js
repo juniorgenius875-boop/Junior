@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import DateTimeField from "@/components/DateTimeField";
+
+import { useEffect, useMemo, useRef, useState } from "react";
 import { chapterMetrics } from "@/lib/performance";
 import { saveChapterProgress } from "@/lib/firestore";
+import { learningStatus, stageLabels } from "@/lib/learningDashboard";
 import { pp, statusTone } from "@/lib/format";
 
 const emptyRow = {
@@ -28,7 +31,7 @@ const emptyRow = {
 function cleanValues(values) {
   const next = { ...values };
   ["test1", "test2", "test3"].forEach((key) => {
-    if (next[key] === "") next[key] = null;
+    if (next[key] === "" || next[key] == null) next[key] = null;
     else next[key] = Math.max(0, Math.min(100, Number(next[key])));
   });
   return next;
@@ -39,57 +42,73 @@ function CutBlock({ title, planned, actual, startTime, endTime, test, onChange }
     <div className="revision-block">
       <div className="revision-title"><strong>{title}</strong></div>
       <div className="cut-date-grid">
-        <label>Planned<input type="date" value={planned.value || ""} onChange={(e) => onChange(planned.key, e.target.value)} /></label>
-        <label>Actual<input type="date" value={actual.value || ""} onChange={(e) => onChange(actual.key, e.target.value)} /></label>
+        <label>Planned<DateTimeField type="date" value={planned.value || ""} onChange={(e) => onChange(planned.key, e.target.value)} /></label>
+        <label>Actual<DateTimeField type="date" value={actual.value || ""} onChange={(e) => onChange(actual.key, e.target.value)} /></label>
       </div>
       <div className="cut-time-grid">
-        <label>From<input type="time" value={startTime.value || ""} onChange={(e) => onChange(startTime.key, e.target.value)} /></label>
-        <label>To<input type="time" value={endTime.value || ""} onChange={(e) => onChange(endTime.key, e.target.value)} /></label>
+        <label>From<DateTimeField type="time" value={startTime.value || ""} onChange={(e) => onChange(startTime.key, e.target.value)} /></label>
+        <label>To<DateTimeField type="time" value={endTime.value || ""} onChange={(e) => onChange(endTime.key, e.target.value)} /></label>
       </div>
       <label>{`${title} test %`}<input inputMode="decimal" type="number" min="0" max="100" value={test.value ?? ""} onChange={(e) => onChange(test.key, e.target.value)} /></label>
     </div>
   );
 }
 
-export default function ChapterCard({ uid, chapter, subjectSlug, saved, settings }) {
-  const [open, setOpen] = useState(false);
+export default function ChapterCard({ uid, chapter, subjectSlug, saved, settings, mode = "legacy", focused = false }) {
+  const [open, setOpen] = useState(focused);
+  const [stage,setStage]=useState(0);
+  const cardRef=useRef(null);
+  const labels=stageLabels(mode);
+  useEffect(()=>{if(focused){setOpen(true);cardRef.current?.scrollIntoView({block:"nearest"});}},[focused]);
   const [form, setForm] = useState({ ...emptyRow, ...(saved || {}) });
+  const [dirty,setDirty]=useState(false);
+  const changedFields=useRef(new Set());
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    setForm({ ...emptyRow, ...(saved || {}) });
+    if(!dirty&&!saving)setForm({ ...emptyRow, ...(saved || {}) });
   }, [saved]);
 
   const metrics = useMemo(() => chapterMetrics(form, settings), [form, settings]);
+  const displayStatus=mode==="primary"&&metrics.latest===null&&form.firstCutActual?"Learned":learningStatus(metrics.readiness,mode);
 
   function set(key, value) {
+    if(saving)return;
+    changedFields.current.add(key);
+    setDirty(true);
     setForm((prev) => ({ ...prev, [key]: value }));
     setMessage("");
   }
 
   async function save() {
+    if(saving||!changedFields.current.size)return;
     setSaving(true);
     setMessage("");
     try {
-      await saveChapterProgress(uid, chapter, subjectSlug, cleanValues(form));
+      const cleaned=cleanValues(form);
+      const values=Object.fromEntries(Array.from(changedFields.current).map(k=>[k,cleaned[k]]));
+      const persisted=await saveChapterProgress(uid, chapter, subjectSlug, values);
+      setForm({...emptyRow,...persisted});
+      changedFields.current.clear();
+      setDirty(false);
       setMessage("Saved");
     } catch (error) {
       console.error(error);
-      setMessage("Could not save");
+      setMessage(error?.message||"Could not save");
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <article className={`chapter-card ${open ? "open" : ""}`}>
-      <button className="chapter-summary" onClick={() => setOpen((value) => !value)}>
+    <article ref={cardRef} id={`chapter-${chapter.id}`} className={`chapter-card ${open ? "open" : ""}`}>
+      <button type="button" aria-expanded={open} className="chapter-summary" onClick={() => setOpen((value) => !value)}>
         <div className="chapter-copy">
           <small>{chapter.section || chapter.group || "Chapter"}</small>
           <strong>{chapter.title}</strong>
           <div className="chapter-meta">
-            <span className={`pill ${statusTone(metrics.readiness)}`}>{metrics.readiness}</span>
+            <span className={`pill ${displayStatus==="Learned"?"success":statusTone(metrics.readiness)}`}>{displayStatus}</span>
             {metrics.maxDelay > 0 && <span className="delay-chip">+{metrics.maxDelay}d</span>}
           </div>
         </div>
@@ -102,40 +121,41 @@ export default function ChapterCard({ uid, chapter, subjectSlug, saved, settings
 
       {open && (
         <div className="chapter-body">
-          <div className="revision-grid">
-            <CutBlock
-              title="First Cut"
+          {mode==="primary"&&<div className="learning-stage-tabs" aria-label="Learning stages">{labels.map((label,i)=><button type="button" key={label} className="filter-chip" aria-pressed={stage===i} onClick={()=>setStage(i)}>{label}</button>)}</div>}
+          <fieldset className="learning-stage-fields" disabled={saving}><div className={`revision-grid ${mode==="primary"?"learning-single-stage":""}`}>
+            <div hidden={mode==="primary"&&stage!==0}><CutBlock
+              title={labels[0]}
               planned={{ key: "firstCutPlanned", value: form.firstCutPlanned }}
               actual={{ key: "firstCutActual", value: form.firstCutActual }}
               startTime={{ key: "firstCutStartTime", value: form.firstCutStartTime }}
               endTime={{ key: "firstCutEndTime", value: form.firstCutEndTime }}
               test={{ key: "test1", value: form.test1 }}
               onChange={set}
-            />
-            <CutBlock
-              title="Second Cut"
+            /></div>
+            <div hidden={mode==="primary"&&stage!==1}><CutBlock
+              title={labels[1]}
               planned={{ key: "rev2Planned", value: form.rev2Planned }}
               actual={{ key: "rev2Actual", value: form.rev2Actual }}
               startTime={{ key: "rev2StartTime", value: form.rev2StartTime }}
               endTime={{ key: "rev2EndTime", value: form.rev2EndTime }}
               test={{ key: "test2", value: form.test2 }}
               onChange={set}
-            />
-            <CutBlock
-              title="Third Cut"
+            /></div>
+            <div hidden={mode==="primary"&&stage!==2}><CutBlock
+              title={labels[2]}
               planned={{ key: "rev3Planned", value: form.rev3Planned }}
               actual={{ key: "rev3Actual", value: form.rev3Actual }}
               startTime={{ key: "rev3StartTime", value: form.rev3StartTime }}
               endTime={{ key: "rev3EndTime", value: form.rev3EndTime }}
               test={{ key: "test3", value: form.test3 }}
               onChange={set}
-            />
-          </div>
+            /></div>
+          </div></fieldset>
 
           <div className="chapter-save-bar">
-            <div><strong>{metrics.readiness}</strong><small>Latest {metrics.latest === null ? "—" : `${Math.round(metrics.latest)}%`}</small></div>
+            <div><strong>{displayStatus}</strong><small>Latest {metrics.latest === null ? "—" : `${Math.round(metrics.latest)}%`}</small></div>
             <div className="save-actions">
-              {message && <span className={message === "Saved" ? "save-ok" : "save-error"}>{message}</span>}
+              {dirty&&!message&&<span className="muted">Unsaved changes</span>}{message && <span role="status" className={message === "Saved" ? "save-ok" : "save-error"}>{message}</span>}
               <button className="primary-btn compact" onClick={save} disabled={saving}>{saving ? "Saving…" : "Save"}</button>
             </div>
           </div>

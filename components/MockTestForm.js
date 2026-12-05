@@ -1,14 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import DateTimeField from "@/components/DateTimeField";
+
+import { useMemo, useState, useEffect, useRef } from "react";
 import { addMockTest } from "@/lib/firestore";
 import { mockTestMetrics } from "@/lib/performance";
 import { pct } from "@/lib/format";
-import { SUBJECT_ORDER, SUBJECTS } from "@/lib/catalog";
+import { useClassCatalog } from '@/components/CurriculumProvider';
+import { useAuth } from '@/components/AuthProvider';
 
 const initial = {
   date: "",
-  subjects: ["Mathematics"],
+  subjects: [],
   chapterIds: [],
   paperSource: "",
   marksObtained: "",
@@ -24,7 +27,8 @@ const initial = {
   nextAction: "",
 };
 
-function chapterOptionsFor(subjectNames) {
+function chapterOptionsFor(subjectNames,catalog) {
+  const {subjects:SUBJECTS,order:SUBJECT_ORDER}=catalog;
   return SUBJECT_ORDER
     .map((slug) => SUBJECTS[slug])
     .filter((subject) => subjectNames.includes(subject.name))
@@ -37,16 +41,22 @@ function chapterOptionsFor(subjectNames) {
     );
 }
 
-export default function MockTestForm({ uid, settings, onDone, heading = "Add mock test", createdByAdmin = null }) {
+export default function MockTestForm({ uid, settings, onDone, heading = "Add mock test", createdByAdmin = null,grade }) {
+  const {profile}=useAuth();
+  const catalog=useClassCatalog(grade??profile?.grade);
+  const {subjects:SUBJECTS,order:SUBJECT_ORDER}=catalog;
   const [form, setForm] = useState(() => ({
     ...initial,
     target: String(settings?.defaultTarget ?? initial.target),
+    subjects: SUBJECT_ORDER.slice(0,1).map(slug=>SUBJECTS[slug].name),
   }));
   const [saving, setSaving] = useState(false);
+  const flight=useRef(false),submission=useRef(null);
   const [error, setError] = useState("");
   const metrics = useMemo(() => mockTestMetrics(form, settings), [form, settings]);
-  const chapterOptions = useMemo(() => chapterOptionsFor(form.subjects), [form.subjects]);
+  const chapterOptions = useMemo(() => chapterOptionsFor(form.subjects,catalog), [form.subjects,catalog]);
 
+  useEffect(()=>{setForm(prev=>{const names=prev.subjects.filter(name=>catalog.order.some(slug=>catalog.subjects[slug].name===name));const subjects=names.length?names:catalog.order.slice(0,1).map(slug=>catalog.subjects[slug].name);const valid=new Set(chapterOptionsFor(subjects,catalog).map(x=>x.id));return {...prev,subjects,chapterIds:prev.chapterIds.filter(id=>valid.has(id))};});},[catalog]);
   function set(key, value) { setForm((prev) => ({ ...prev, [key]: value })); }
 
   function toggleSubject(subjectName) {
@@ -58,7 +68,7 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
 
       if (!subjects.length) subjects = [subjectName];
 
-      const validIds = new Set(chapterOptionsFor(subjects).map((item) => item.id));
+      const validIds = new Set(chapterOptionsFor(subjects,catalog).map((item) => item.id));
       return {
         ...prev,
         subjects,
@@ -78,9 +88,10 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
 
   async function submit(event) {
     event.preventDefault();
-    setSaving(true);
+    if(flight.current)return;flight.current=true;setSaving(true);
     setError("");
     try {
+      if(!form.subjects.length)throw new Error("Select at least one active subject");
       const numericKeys = ["marksObtained","totalMarks","target","timeTaken","unattemptedMarks","carelessLoss","conceptLoss","timeMgmtLoss","otherLoss"];
       const values = { ...form };
       numericKeys.forEach((key) => { values[key] = values[key] === "" ? null : Number(values[key]); });
@@ -101,22 +112,27 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
         values.createdByName = String(createdByAdmin.name || "Admin");
       }
 
-      await addMockTest(uid, values);
-      setForm({ ...initial, target: String(settings.defaultTarget) });
+      const lost=["unattemptedMarks","carelessLoss","conceptLoss","timeMgmtLoss","otherLoss"].reduce((sum,k)=>sum+(values[k]??0),0);
+      if(values.totalMarks<=0||values.marksObtained===null||values.marksObtained<0||values.marksObtained>values.totalMarks)throw new Error('Marks obtained must be between zero and total marks');
+      if(lost>values.totalMarks-values.marksObtained+1e-8)throw new Error('Categorized marks lost cannot exceed total marks lost');
+      const payload=JSON.stringify(values);if(submission.current?.payload!==payload){const bytes=crypto.getRandomValues(new Uint8Array(16));submission.current={payload,key:Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')};}
+      await addMockTest(uid, values, submission.current.key);submission.current=null;
+      setForm({ ...initial, subjects: SUBJECT_ORDER.slice(0,1).map(slug=>SUBJECTS[slug].name), target: String(settings.defaultTarget) });
       onDone?.();
     } catch (err) {
       setError(err?.message || "Unable to save this mock test.");
-    } finally { setSaving(false); }
+    } finally { flight.current=false;setSaving(false); }
   }
 
   return (
     <form className="mock-form" onSubmit={submit}>
       <div className="section-heading"><h2>{heading}</h2></div>
+      <fieldset disabled={saving} className="mock-fields">
 
       <div className="form-grid three">
-        <label>Date<input type="date" required value={form.date} onChange={(e) => set("date", e.target.value)} /></label>
-        <label>Paper / source<input required value={form.paperSource} onChange={(e) => set("paperSource", e.target.value)} /></label>
-        <label>Time taken (min)<input type="number" min="0" value={form.timeTaken} onChange={(e) => set("timeTaken", e.target.value)} /></label>
+        <label>Date<DateTimeField type="date" required value={form.date} onChange={(e) => set("date", e.target.value)} /></label>
+        <label>Paper / source<input required maxLength={250} value={form.paperSource} onChange={(e) => set("paperSource", e.target.value)} /></label>
+        <label>Time taken (min)<input type="number" step="any" min="0" value={form.timeTaken} onChange={(e) => set("timeTaken", e.target.value)} /></label>
       </div>
 
       <div className="multi-subject-field">
@@ -151,25 +167,25 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
       </div>
 
       <div className="form-grid four">
-        <label>Marks obtained<input type="number" min="0" required value={form.marksObtained} onChange={(e) => set("marksObtained", e.target.value)} /></label>
-        <label>Total marks<input type="number" min="1" required value={form.totalMarks} onChange={(e) => set("totalMarks", e.target.value)} /></label>
-        <label>Target %<input type="number" min="0" max="100" value={form.target} onChange={(e) => set("target", e.target.value)} /></label>
-        <label>Unattempted<input type="number" min="0" value={form.unattemptedMarks} onChange={(e) => set("unattemptedMarks", e.target.value)} /></label>
+        <label>Marks obtained<input type="number" step="any" min="0" required value={form.marksObtained} onChange={(e) => set("marksObtained", e.target.value)} /></label>
+        <label>Total marks<input type="number" step="any" min="1" required value={form.totalMarks} onChange={(e) => set("totalMarks", e.target.value)} /></label>
+        <label>Target %<input type="number" step="any" min="0" max="100" value={form.target} onChange={(e) => set("target", e.target.value)} /></label>
+        <label>Unattempted<input type="number" step="any" min="0" value={form.unattemptedMarks} onChange={(e) => set("unattemptedMarks", e.target.value)} /></label>
       </div>
 
       <div className="loss-box">
         <div className="loss-box-title"><strong>Marks lost</strong><span>{metrics.totalMarksLost} marks</span></div>
         <div className="form-grid four">
-          <label>Careless<input type="number" min="0" value={form.carelessLoss} onChange={(e) => set("carelessLoss", e.target.value)} /></label>
-          <label>Concept<input type="number" min="0" value={form.conceptLoss} onChange={(e) => set("conceptLoss", e.target.value)} /></label>
-          <label>Time management<input type="number" min="0" value={form.timeMgmtLoss} onChange={(e) => set("timeMgmtLoss", e.target.value)} /></label>
-          <label>Other<input type="number" min="0" value={form.otherLoss} onChange={(e) => set("otherLoss", e.target.value)} /></label>
+          <label>Careless<input type="number" step="any" min="0" value={form.carelessLoss} onChange={(e) => set("carelessLoss", e.target.value)} /></label>
+          <label>Concept<input type="number" step="any" min="0" value={form.conceptLoss} onChange={(e) => set("conceptLoss", e.target.value)} /></label>
+          <label>Time management<input type="number" step="any" min="0" value={form.timeMgmtLoss} onChange={(e) => set("timeMgmtLoss", e.target.value)} /></label>
+          <label>Other<input type="number" step="any" min="0" value={form.otherLoss} onChange={(e) => set("otherLoss", e.target.value)} /></label>
         </div>
       </div>
 
       <div className="form-grid two">
-        <label>Main learning<textarea rows="3" value={form.mainLearning} onChange={(e) => set("mainLearning", e.target.value)} /></label>
-        <label>Next action<textarea rows="3" value={form.nextAction} onChange={(e) => set("nextAction", e.target.value)} /></label>
+        <label>Main learning<textarea maxLength={2000} rows="3" value={form.mainLearning} onChange={(e) => set("mainLearning", e.target.value)} /></label>
+        <label>Next action<textarea maxLength={2000} rows="3" value={form.nextAction} onChange={(e) => set("nextAction", e.target.value)} /></label>
       </div>
 
       <div className="mock-preview mock-preview-clean">
@@ -178,7 +194,8 @@ export default function MockTestForm({ uid, settings, onDone, heading = "Add moc
         <div><span>Potential</span><strong>{metrics.executionPotential === null ? "—" : pct(metrics.executionPotential, 1)}</strong></div>
         <button className="primary-btn" disabled={saving}>{saving ? "Saving…" : "Save test"}</button>
       </div>
-      {error && <div className="error-box">{error}</div>}
+      </fieldset>
+      {error && <div className="error-box" role="alert">{error}</div>}
     </form>
   );
 }

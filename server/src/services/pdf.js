@@ -1,47 +1,13 @@
 import PDFDocument from 'pdfkit';
-
-function toBuffer(build) {
-  return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ margin: 48, size: 'A4' });
-    const chunks = [];
-    doc.on('data', c => chunks.push(c));
-    doc.on('end', () => resolve(Buffer.concat(chunks)));
-    doc.on('error', reject);
-    build(doc);
-    doc.end();
-  });
-}
-function line(doc, label, value) { doc.font('Helvetica-Bold').text(`${label}: `, { continued: true }).font('Helvetica').text(String(value ?? '—')); }
-function heading(doc, title) { doc.moveDown(0.8).fontSize(15).font('Helvetica-Bold').text(title).fontSize(10).font('Helvetica'); }
-
-export async function studentPdf(data) {
-  return toBuffer(doc => {
-    doc.fontSize(20).font('Helvetica-Bold').text('BoardTrack + Junior Learning Report');
-    doc.fontSize(10).font('Helvetica').text(new Date().toLocaleString());
-    heading(doc, 'Student');
-    line(doc, 'Name', data.user?.profile?.name || data.user?.name);
-    line(doc, 'Email', data.user?.email);
-    line(doc, 'Grade', data.user?.profile?.grade);
-    line(doc, 'School', data.user?.profile?.school);
-    heading(doc, 'Learning summary');
-    Object.entries(data.summary || {}).forEach(([k, v]) => line(doc, k.replaceAll('_', ' '), v));
-    heading(doc, 'Recent prediction history');
-    (data.progress || []).slice(0, 20).forEach(row => doc.text(`${new Date(row.createdAt || row.created_at).toLocaleDateString()}  Predicted ${row.total_predicted_marks ?? '—'}  Risk ${row.risk_level || '—'}`));
-    heading(doc, 'Recent tests');
-    (data.tests || []).slice(0, 20).forEach(row => doc.text(`${new Date(row.createdAt || row.created_at).toLocaleDateString()}  ${row.test_type || 'Assessment'}  ${row.score ?? '—'}/${row.total_marks ?? '—'}  ${row.difficulty || ''}`));
-  });
-}
-
-export async function studentsPdf(rows) {
-  return toBuffer(doc => {
-    doc.fontSize(20).font('Helvetica-Bold').text('BoardTrack + Junior Student Portfolio');
-    doc.fontSize(10).font('Helvetica').text(`Generated ${new Date().toLocaleString()}`);
-    heading(doc, 'Students');
-    rows.forEach((row, i) => {
-      const p = row.profile || {};
-      doc.font('Helvetica-Bold').text(`${i + 1}. ${p.name || row.name || row.email}`).font('Helvetica');
-      doc.text(`${row.email} · Grade ${p.grade || '—'} · Risk ${row.latest_progress?.risk_level || '—'} · Tests ${row.test_stats?.count || 0} · Avg ${row.test_stats?.average_score || 0}%`);
-      doc.moveDown(0.4);
-    });
-  });
-}
+const C={ink:'#111827',muted:'#667085',line:'#e3e7ef',blue:'#1f6ff2',green:'#08764e',bg:'#f7f8fb'};
+function toBuffer(build){return new Promise((resolve,reject)=>{const doc=new PDFDocument({margin:42,size:'A4',bufferPages:true});const chunks=[];doc.on('data',c=>chunks.push(c));doc.on('end',()=>resolve(Buffer.concat(chunks)));doc.on('error',reject);try{build(doc);const pages=doc.bufferedPageRange();for(let i=0;i<pages.count;i++){doc.switchToPage(i+pages.start);const bottom=doc.page.margins.bottom;doc.page.margins.bottom=0;doc.font('Helvetica').fontSize(8).fillColor(C.muted).text(`BoardTrack | Confidential academic report | ${i+1} / ${pages.count}`,42,doc.page.height-27,{width:doc.page.width-84,align:'center',lineBreak:false});doc.page.margins.bottom=bottom;}doc.end();}catch(e){reject(e);doc.end();}});}
+const fmt=v=>v===null||v===undefined?'--':String(v);const percent=v=>v==null?'--':`${v}%`;
+function ensure(doc,h){if(doc.y+h>doc.page.height-doc.page.margins.bottom)doc.addPage();}
+function title(doc,t,data){doc.fillColor(C.blue).font('Helvetica-Bold').fontSize(10).text('BOARDTRACK / LEARNING REPORT');doc.moveDown(.4).fillColor(C.ink).fontSize(20).text(t);doc.font('Helvetica').fontSize(10).fillColor(C.muted).text(`${data.range.from} to ${data.range.to} (IST) | Current snapshot: ${data.range.asOf}`);doc.moveDown(.6);}
+function heading(doc,t){ensure(doc,38);doc.moveDown(.6).font('Helvetica-Bold').fontSize(13).fillColor(C.ink).text(t);doc.moveDown(.4);}
+function table(doc,columns,rows){const x=doc.page.margins.left;const width=doc.page.width-x-doc.page.margins.right;const widths=columns.map(c=>c[1]*width);function row(values,head=false){doc.font(head?'Helvetica-Bold':'Helvetica').fontSize(head?8:9);const texts=values.map(v=>{const t=fmt(v);return t.length>300?t.slice(0,297)+'...':t;});const h=Math.max(23,...texts.map((t,i)=>doc.heightOfString(t,{width:widths[i]-12})+12));if(!head&&doc.y+h>doc.page.height-doc.page.margins.bottom){doc.addPage();row(columns.map(c=>c[0]),true);}const y=doc.y;if(head)doc.rect(x,y,width,h).fill(C.bg);let left=x;texts.forEach((t,i)=>{doc.fillColor(head?C.muted:C.ink).text(t,left+6,y+6,{width:widths[i]-12});left+=widths[i];});doc.moveTo(x,y+h).lineTo(x+width,y+h).lineWidth(.5).strokeColor(C.line).stroke();doc.x=x;doc.y=y+h;}ensure(doc,50);row(columns.map(c=>c[0]),true);rows.forEach(r=>row(r));if(!rows.length)row(['No records',...columns.slice(1).map(()=> '')]);doc.moveDown(.4);}
+function bar(doc,label,n,d){ensure(doc,37);const y=doc.y,x=doc.page.margins.left,w=doc.page.width-84;doc.font('Helvetica').fontSize(10).fillColor(C.ink).text(`${label}: ${n} / ${d}`,x,y);doc.rect(x,y+15,w,7).fill(C.line);if(d>0&&n>0)doc.rect(x,y+15,w*Math.min(1,n/d),7).fill(C.blue);doc.y=y+30;}
+function metrics(doc,s){heading(doc,'Summary');bar(doc,'Current curriculum coverage',s.learned,s.topics);bar(doc,'Scheduled activities completed',s.completed,s.scheduled);table(doc,[['Measure',.58],['Value',.42]],[['Verified assessments / average',`${s.verifiedTests} / ${percent(s.verifiedAverage)}`],['Recorded mock tests / average',`${s.mockTests} / ${percent(s.mockAverage)}`],['Overdue / missed',`${s.overdue} / ${s.missed}`],['Skills scored',`${s.scoredSkills} / ${s.skills}`],['Tutor queries (count only)',s.tutorQueries],['Other assessment / mock records',`${s.otherTests} / ${s.otherMocks}`]]);}
+function notes(doc,data){heading(doc,'Definitions and limitations');for(const note of data.notes||[])doc.font('Helvetica').fontSize(9).fillColor(C.muted).text(note).moveDown(.35);}
+export async function studentPdf(data){return toBuffer(doc=>{title(doc,'Student learning report',data);doc.font('Helvetica-Bold').fontSize(13).fillColor(C.ink).text(data.student.name);doc.font('Helvetica').fontSize(10).text(`Class ${data.student.grade||'unassigned'} | ${data.student.active?'Active':'Inactive'}`);metrics(doc,data.summary);heading(doc,'Subject performance');table(doc,[['Subject',.34],['Learned',.15],['Chapter',.17],['Verified',.17],['Skill',.17]],data.subjects.map(s=>[s.name,`${s.learned}/${s.topics.length}`,percent(s.chapterAverage),percent(s.periodAssessmentAverage),percent(s.skillAverage)]));heading(doc,'Chapter priorities (current)');table(doc,[['Subject / chapter',.55],['Score',.2],['Target',.25]],data.priorities.map(p=>[`${p.subject} / ${p.chapterTitle}`,percent(p.score),percent(p.target)]));heading(doc,'Skill records (current)');table(doc,[['Subject / skill',.55],['Score',.2],['Target',.25]],data.subjects.flatMap(s=>s.skills.map(k=>[`${s.name} / ${k.name}`,percent(k.score),percent(k.target)])));heading(doc,'Scheduled activities');table(doc,[['Date',.19],['Activity',.53],['Current status',.28]],data.activities.map(a=>[a.date,a.title,a.status]));heading(doc,'Assessment history');table(doc,[['Date',.18],['Subject',.35],['Class',.13],['Score',.14],['Source',.2]],data.tests.map(t=>[t.date,t.subject,t.grade||'--',percent(t.score),t.verified?'Verified':'Legacy']));heading(doc,'Mock test history (manual)');table(doc,[['Date',.2],['Subject',.45],['Class',.15],['Score',.2]],data.mocks.map(t=>[t.date,t.subject,t.grade||'--',percent(t.score)]));heading(doc,'Recorded class changes (profile edits)');table(doc,[['Date',.34],['Previous class',.33],['New class',.33]],(data.classHistory||[]).map(r=>[r.date,r.from||'Unassigned',r.to]));notes(doc,data);});}
+export async function studentsPdf(data){return toBuffer(doc=>{title(doc,'Student portfolio',data);doc.fontSize(11).font('Helvetica').fillColor(C.ink).text(`${data.summary.students} students | Class: ${data.filter.grade} | Accounts: ${data.filter.status}`);metrics(doc,data.summary);heading(doc,'Class comparison');table(doc,[['Class',.2],['Students',.16],['Coverage',.21],['Completion',.21],['Verified avg',.22]],data.classes.filter(r=>r.students).map(r=>[r.grade||'Unassigned',r.students,percent(r.coverage),percent(r.completion),percent(r.verifiedAverage)]));heading(doc,'Subject comparison');table(doc,[['Class / subject',.48],['Coverage',.18],['Tests',.14],['Verified avg',.2]],data.subjects.map(r=>[`${r.grade} / ${r.name}`,percent(r.coverage),r.assessments,percent(r.assessmentAverage)]));heading(doc,'Student records');table(doc,[['Student',.36],['Class',.12],['Coverage',.17],['Completion',.17],['Verified avg',.18]],data.students.map(r=>[r.name,r.grade||'--',percent(r.coverage),percent(r.completion),percent(r.verifiedAverage)]));notes(doc,data);});}

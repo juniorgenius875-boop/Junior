@@ -1,3 +1,4 @@
+import {isAuthenticationError} from '../utils/release.js';
 import { verifyJwt } from '../services/auth.js';
 
 export async function requireAuth(req, res, next) {
@@ -9,6 +10,7 @@ export async function requireAuth(req, res, next) {
     req.user = user;
     next();
   } catch (error) {
+    if(!isAuthenticationError(error))return next(error);
     res.status(401).json({ message: 'Invalid or expired token' });
   }
 }

@@ -1,5 +1,12 @@
 "use client";
 
+import StudyCalendar from "@/components/StudyCalendar";
+import ActivityScheduleActions from "@/components/ActivityScheduleActions";
+import {istDate,scheduleState,scheduleError,conflicts} from "@/lib/schedule.mjs";
+import {learningMode} from "@/lib/learningDashboard";
+import { formatTime } from "@/lib/uiDate";
+import DateTimeField from "@/components/DateTimeField";
+
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -8,7 +15,7 @@ import AppShell from "@/components/AppShell";
 import StatCard from "@/components/StatCard";
 import { CardSkeleton } from "@/components/LoadingUI";
 import { useAuth } from "@/components/AuthProvider";
-import { SUBJECT_ORDER, SUBJECTS } from "@/lib/catalog";
+import { useClassCatalog } from '@/components/CurriculumProvider';
 import { dateKey, shiftDateKey, taskCounts, taskStatusLabel, taskStatusTone } from "@/lib/adminAnalytics";
 import {
   addStudyActivity,
@@ -48,9 +55,9 @@ function humanDate(value) {
 }
 
 function displayTime(activity) {
-  if (activity.startTime && activity.endTime) return `${activity.startTime} – ${activity.endTime}`;
-  if (activity.startTime) return `From ${activity.startTime}`;
-  if (activity.endTime) return `Until ${activity.endTime}`;
+  if (activity.startTime && activity.endTime) return `${formatTime(activity.startTime)} – ${formatTime(activity.endTime)}`;
+  if (activity.startTime) return `From ${formatTime(activity.startTime)}`;
+  if (activity.endTime) return `Until ${formatTime(activity.endTime)}`;
   return "Anytime";
 }
 
@@ -60,10 +67,15 @@ function AdminPlannerContent() {
   const requestedStudent = searchParams.get("student") || "";
   const [users, setUsers] = useState([]);
   const [selectedUid, setSelectedUid] = useState(requestedStudent);
-  const [activities, setActivities] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(() => dateKey());
-  const [subjectSlug, setSubjectSlug] = useState(SUBJECT_ORDER[0] || "");
-  const [chapterId, setChapterId] = useState(SUBJECTS[SUBJECT_ORDER[0]]?.chapters?.[0]?.id || "");
+  const [feed,setFeed]=useState({uid:null,rows:null,error:''});
+  const [attempt,setAttempt]=useState(0);
+  const activities=feed.uid===selectedUid?(feed.rows||[]):[];
+  const loading=feed.uid!==selectedUid||feed.rows===null;
+  const feedError=feed.uid===selectedUid?feed.error:'';
+  const [mode,setMode]=useState('week');
+  const [selectedDate, setSelectedDate] = useState(() => istDate());
+  const [subjectSlug, setSubjectSlug] = useState('');
+  const [chapterId, setChapterId] = useState('');
   const [workType, setWorkType] = useState("FIRST_CUT");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -83,17 +95,21 @@ function AdminPlannerContent() {
 
   useEffect(() => {
     if (!selectedUid) {
-      setActivities([]);
+      setFeed({uid:null,rows:null,error:""});
       return undefined;
     }
-    return watchStudyActivities(selectedUid, setActivities);
-  }, [selectedUid]);
+    return watchStudyActivities(selectedUid,rows=>setFeed({uid:selectedUid,rows,error:""}),e=>setFeed(old=>({uid:selectedUid,rows:old.uid===selectedUid?old.rows:null,error:e.message||"Unable to load activities"})));
+  }, [selectedUid,attempt]);
 
   const selectedStudent = students.find((item) => item.id === selectedUid) || null;
+  const catalog=useClassCatalog(selectedStudent?.profile?.grade);
+  const {subjects:SUBJECTS,order:SUBJECT_ORDER}=catalog;
+  useEffect(()=>{const slug=catalog.order.includes(subjectSlug)?subjectSlug:catalog.order[0]||"";setSubjectSlug(slug);const chapters=catalog.subjects[slug]?.chapters||[];if(!chapters.some(c=>c.id===chapterId))setChapterId(chapters[0]?.id||"");},[catalog,selectedUid,subjectSlug,chapterId]);
   const selectedSubject = SUBJECTS[subjectSlug];
   const chapters = selectedSubject?.chapters || [];
   const dayActivities = useMemo(() => activities.filter((item) => item.scheduledDate === selectedDate), [activities, selectedDate]);
   const counts = useMemo(() => taskCounts(dayActivities), [dayActivities]);
+  const stageName=v=>['primary','middle'].includes(learningMode(selectedStudent?.profile?.grade))?({'First Cut':'Learn','Second Cut':'Review','Third Cut':'Practise'}[v]||v):v;
 
   function changeSubject(value) {
     setSubjectSlug(value);
@@ -126,6 +142,9 @@ function AdminPlannerContent() {
     const customTitle = String(form.get("title") || "").trim();
 
     try {
+      const schedule={scheduledDate:taskDate,startTime,endTime};const invalid=scheduleError(schedule);if(invalid)throw new Error(invalid);
+      const sameStage=activities.filter(a=>a.linkedChapterId===chapterId&&a.linkedStage===type.stageKey).map(a=>a.id);
+      if(conflicts(schedule,activities,sameStage).length)throw new Error('This schedule overlaps another activity.');
       if (type.stageKey) {
         await assignChapterStageTask(selectedUid, chapter, subjectSlug, type.stageKey, {
           scheduledDate: taskDate,
@@ -166,44 +185,39 @@ function AdminPlannerContent() {
     }
   }
 
-  async function setStatus(activity, status) {
-    await updateStudyActivityStatus(selectedUid, activity.id, status);
-  }
-
-  async function removeTask(activity) {
-    if (activity.autoGenerated) return;
-    await deleteStudyActivity(selectedUid, activity.id);
-  }
-
   return (
     <AppShell admin title="Work planner" actions={<span className="planner-student-name">{selectedStudent?.name || "Select student"}</span>}>
       <section className="panel-card planner-selector-card">
         <div className="form-grid two planner-selector-grid">
           <label>Student
-            <select value={selectedUid} onChange={(event) => setSelectedUid(event.target.value)}>
+            <select value={selectedUid} disabled={saving} onChange={(event) => {setSelectedUid(event.target.value);setMessage("");setError("");}}>
               {students.map((student) => <option key={student.id} value={student.id}>{student.name || student.email}</option>)}
             </select>
           </label>
-          <label>Monitor date<input type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} /></label>
+          <label>Monitor date<DateTimeField type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} /></label>
         </div>
       </section>
 
+      <StudyCalendar date={selectedDate} onDate={setSelectedDate} mode={mode} onMode={setMode} activities={activities}/>
+      {feedError&&<div role="alert" className="error-box">{feedError} <button className="ghost-btn compact" onClick={()=>setAttempt(n=>n+1)}>Retry</button></div>}
+      {selectedUid&&loading&&!feedError&&<div role="status" className="panel-card">Loading student schedule…</div>}
       <section className="stats-grid four compact-stats">
-        <StatCard label="Tasks" value={counts.total} />
-        <StatCard label="Assigned" value={counts.assigned} />
-        <StatCard label="In progress" value={counts.inProgress} tone="blue" />
-        <StatCard label="Completed" value={counts.completed} tone="success" />
+        <StatCard label="Tasks" value={loading?"—":counts.total} />
+        <StatCard label="Assigned" value={loading?"—":counts.assigned} />
+        <StatCard label="In progress" value={loading?"—":counts.inProgress} tone="blue" />
+        <StatCard label="Completed" value={loading?"—":counts.completed} tone="success" />
       </section>
 
-      <div className="admin-visual-grid planner-visual-grid">
+      {!loading&&<div className="admin-visual-grid planner-visual-grid">
         <section className="panel-card"><TaskStatusGraphic activities={dayActivities} title={humanDate(selectedDate)} /></section>
         <section className="panel-card"><WeeklyTaskChart activities={activities} title="Student execution" /></section>
       </div>
 
+      }
       <div className="planner-main-grid">
         <section className="panel-card form-panel">
           <div className="section-heading"><h2>Assign work</h2></div>
-          <form className="study-activity-form" onSubmit={assignWork}>
+          <form key={selectedUid} className="study-activity-form" onSubmit={assignWork}><fieldset className="study-fieldset" disabled={saving||loading||!!feedError||!selectedStudent}>
             <div className="form-grid two">
               <label>Subject
                 <select value={subjectSlug} onChange={(event) => changeSubject(event.target.value)}>
@@ -220,7 +234,7 @@ function AdminPlannerContent() {
             <div className="form-grid two">
               <label>Work type
                 <select value={workType} onChange={(event) => setWorkType(event.target.value)}>
-                  {WORK_TYPES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+                  {WORK_TYPES.map((item) => <option key={item.value} value={item.value}>{stageName(item.label)}</option>)}
                 </select>
               </label>
               <label>Priority
@@ -235,16 +249,16 @@ function AdminPlannerContent() {
             {!WORK_TYPES.find((item) => item.value === workType)?.stageKey && <label>Task title<input name="title" placeholder="Optional custom title" /></label>}
 
             <div className="form-grid three">
-              <label>Date<input name="scheduledDate" type="date" defaultValue={selectedDate} key={selectedDate} required /></label>
-              <label>From<input name="startTime" type="time" /></label>
-              <label>To<input name="endTime" type="time" /></label>
+              <label>Date<DateTimeField name="scheduledDate" type="date" defaultValue={selectedDate} key={selectedDate} required /></label>
+              <label>From<DateTimeField name="startTime" type="time" /></label>
+              <label>To<DateTimeField name="endTime" type="time" /></label>
             </div>
 
             <label>Notes<textarea name="notes" rows="3" /></label>
             {message && <div className="success-box">{message}</div>}
             {error && <div className="error-box">{error}</div>}
             <button className="primary-btn" disabled={saving || !selectedUid}>{saving ? "Assigning…" : "Assign work"}</button>
-          </form>
+          </fieldset></form>
         </section>
 
         <section className="panel-card planner-day-panel">
@@ -253,23 +267,17 @@ function AdminPlannerContent() {
             <div className="date-step-actions"><button className="ghost-btn compact" onClick={() => setSelectedDate(shiftDateKey(selectedDate, -1))}>Previous</button><button className="ghost-btn compact" onClick={() => setSelectedDate(shiftDateKey(selectedDate, 1))}>Next</button></div>
           </div>
 
-          {dayActivities.length ? (
+          {loading ? null : dayActivities.length ? (
             <div className="planner-task-list">
               {dayActivities.map((activity) => (
                 <article className="planner-task-card" key={activity.id}>
                   <div className="planner-task-head">
                     <div><strong>{activity.title}</strong><small>{displayTime(activity)} · {activity.subject || "General"}{activity.chapterTitle || activity.linkedChapterTitle ? ` · ${activity.chapterTitle || activity.linkedChapterTitle}` : ""}</small></div>
-                    <span className={`pill ${taskStatusTone(activity)}`}>{taskStatusLabel(activity)}</span>
+                    <span className={`pill ${taskStatusTone(activity)}`}>{scheduleState(activity)}</span>
                   </div>
                   <div className="planner-task-meta"><span>{String(activity.priority || "NORMAL").toLowerCase()} priority</span>{activity.assignedByAdmin && <span>Admin assigned</span>}</div>
                   {activity.notes && !String(activity.notes).startsWith("Automatically linked to") && <p>{activity.notes}</p>}
-                  <div className="planner-status-actions">
-                    <button className={taskStatusLabel(activity) === "Assigned" ? "status-btn active" : "status-btn"} onClick={() => setStatus(activity, "NOT_STARTED")}>Assigned</button>
-                    <button className={taskStatusLabel(activity) === "In progress" ? "status-btn progress active" : "status-btn progress"} onClick={() => setStatus(activity, "IN_PROGRESS")}>In progress</button>
-                    <button className={taskStatusLabel(activity) === "Completed" ? "status-btn complete active" : "status-btn complete"} onClick={() => setStatus(activity, "COMPLETED")}>Completed</button>
-                    <button className={taskStatusLabel(activity) === "Missed" ? "status-btn missed active" : "status-btn missed"} onClick={() => setStatus(activity, "MISSED")}>Missed</button>
-                  </div>
-                  {!activity.autoGenerated && <button className="danger-text planner-delete" onClick={() => removeTask(activity)}>Delete task</button>}
+                  <ActivityScheduleActions key={`${selectedUid}:${activity.id}`} admin uid={selectedUid} activity={activity} activities={activities} onReschedule={setSelectedDate}/>
                 </article>
               ))}
             </div>
